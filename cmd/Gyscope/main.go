@@ -9,9 +9,12 @@ import (
 	applicationnetwork "Gyscope/internal/application/network"
 	applicationprocess "Gyscope/internal/application/process"
 	"context"
+	"errors"
+	"net/http"
 	"time"
 
 	"Gyscope/internal/delivery/tui"
+	deliveryhttp "Gyscope/internal/delivery/http"
 	"fmt"
 
 	Linuxcpu "Gyscope/internal/infrastructure/cpu/linux"
@@ -59,6 +62,22 @@ func main() {
 
 	go collector.Run(ctx)
 
+	for collector.Snapshot().CollectedAt.IsZero() {
+		time.Sleep(10 * time.Millisecond)
+	}
+
+	server := deliveryhttp.NewServer("127.0.0.1:8000", collector)
+
+	serverErrors := make(chan error, 1)
+
+	go func() {
+		err := server.ListenAndServe()
+
+		if err != nil && !errors.Is(err, http.ErrServerClosed) {
+			serverErrors <- err
+		}
+	}()
+
 	model := tui.NewModel(collector)
 
 	program := tea.NewProgram(model)
@@ -66,4 +85,23 @@ func main() {
 	if _, err := program.Run(); err != nil {
 		panic(err)
 	}
+	
+	shutdownCtx, shutdownCancel := context.WithTimeout(
+		context.Background(),
+		5*time.Second,
+	)
+
+	defer shutdownCancel()
+
+	if err := server.Shutdown(shutdownCtx); err != nil {
+		fmt.Printf("HTTP Server shutdown error: %v\n", err)
+	}
+
+	select {
+	case err := <-serverErrors:
+		fmt.Printf("HTTP Server error: %v\n", err)
+
+	default:
+	}
+
 }
