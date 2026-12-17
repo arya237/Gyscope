@@ -1,0 +1,42 @@
+{
+  "name": "gyscope-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Gyscope local system monitor — live Overview frontend (React + Vite)",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@radix-ui/react-dialog": "^1.3.5",
+    "@radix-ui/react-progress": "^1.2.4",
+    "@radix-ui/react-separator": "^1.2.3",
+    "@radix-ui/react-slot": "^1.5.3",
+    "@radix-ui/react-tooltip": "^1.5.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.93.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "tailwind-merge": "^3.7.3",
+    "tw-animate-css": "^1.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3"
+  }
+}

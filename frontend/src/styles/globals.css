@@ -1,0 +1,618 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ==========================================================================
+   Gyscope Design System — Premium Atmospheric Graphite Glass
+   Single source of truth for color, typography, glass materials, ambient
+   lighting, and motion. Recharts SVG values mirror these tokens in
+   src/components/charts/chartTheme.ts.
+   ========================================================================== */
+
+@theme {
+  /* Typography */
+  --font-sans:
+    "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono:
+    ui-monospace, "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Menlo,
+    monospace;
+
+  /* Graphite surfaces */
+  --color-graphite-950: #090b10;
+  --color-graphite-900: #0c1017;
+  --color-graphite-850: #111722;
+  --color-graphite-800: #141a24;
+  --color-graphite-700: #1b222e;
+
+  /* Accents — cyan leads; blue, indigo, and violet are selective */
+  --color-brand-cyan: #39d5f2;
+  --color-brand-blue: #657bff;
+  --color-brand-indigo: #7775e8;
+  --color-brand-violet: #9b8afb;
+
+  /* Status — only used to communicate state */
+  --color-status-healthy: #34d399;
+  --color-status-warning: #fbbf24;
+  --color-status-critical: #fb7185;
+  --color-status-info: #60a5fa;
+
+  /* Text ramp, calibrated for contrast on graphite glass */
+  --color-ink-50: #f4f7fb;
+  --color-ink-100: #e7edf5;
+  --color-ink-200: #c9d4e2;
+  --color-ink-300: #a8b6c9;
+  --color-ink-400: #93a3b9;
+  --color-ink-500: #8797af;
+  --color-ink-600: #66768c;
+
+  /* Translucent hairlines and glass borders */
+  --color-line-faint: rgb(255 255 255 / 0.045);
+  --color-line-subtle: rgb(255 255 255 / 0.06);
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-line-strong: rgb(255 255 255 / 0.14);
+
+  /* Breakpoints (Tailwind defaults + extra-narrow phone) */
+  --breakpoint-xs: 23.75rem;
+
+  /* Shape */
+  --radius-panel: 1rem; /* 16px — primary glass panels */
+  --radius-control: 0.625rem; /* 10px — buttons, inputs, chips */
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Ambient depth */
+  --shadow-panel:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.07), 0 14px 42px rgb(0 0 0 / 0.28),
+    0 34px 70px -40px rgb(0 0 0 / 0.7);
+}
+
+:root {
+  /* ------------------------------------------------------------------------
+     Atmosphere — graphite foundation with broad, gradual cyan, blue, violet,
+     and cool-haze light fields. RGB triplets are composed with alpha in the
+     ambient layer below.
+     ------------------------------------------------------------------------ */
+  --ambient-base: #090b10;
+  --ambient-base-secondary: #0c111b;
+  --ambient-base-graphite: #111a29;
+  --ambient-cyan-rgb: 35 195 235;
+  --ambient-blue-rgb: 45 95 255;
+  --ambient-indigo-rgb: 95 85 235;
+  --ambient-violet-rgb: 145 90 255;
+  --ambient-haze-rgb: 108 148 196;
+
+  /* ------------------------------------------------------------------------
+     Glass materials — referenced only by the reusable material classes in
+     @layer components. Primary = panels, secondary = shell, floating =
+     chips/status/badges, control = compact controls, tooltip = dense overlay.
+     ------------------------------------------------------------------------ */
+  --glass-primary-bg: rgb(17 24 38 / 0.56);
+  --glass-primary-sheen:
+    radial-gradient(
+      120% 90% at 0% 0%,
+      rgb(190 220 255 / 0.075) 0%,
+      rgb(190 220 255 / 0.02) 34%,
+      rgb(190 220 255 / 0) 58%
+    ),
+    linear-gradient(
+      152deg,
+      rgb(255 255 255 / 0.055) 0%,
+      rgb(255 255 255 / 0.012) 30%,
+      rgb(120 160 255 / 0.025) 72%,
+      rgb(90 170 255 / 0.045) 100%
+    );
+  --glass-primary-border: rgb(190 215 255 / 0.13);
+  --glass-primary-border-top: rgb(215 232 255 / 0.22);
+  --glass-primary-shadow:
+    0 14px 45px rgb(0 0 0 / 0.3), 0 36px 78px -42px rgb(0 0 0 / 0.78),
+    inset 0 1px 0 rgb(255 255 255 / 0.075);
+  --glass-primary-fallback: rgb(16 23 36 / 0.96);
+
+  --glass-secondary-bg: rgb(9 14 24 / 0.6);
+  --glass-secondary-sheen:
+    radial-gradient(
+      120% 70% at 0% 0%,
+      rgb(140 205 245 / 0.045) 0%,
+      transparent 58%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(190 220 255 / 0.055) 0%,
+      rgb(255 255 255 / 0.012) 38%,
+      rgb(255 255 255 / 0) 100%
+    );
+  --glass-secondary-shadow:
+    0 14px 40px -22px rgb(0 0 0 / 0.66), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --glass-secondary-fallback: rgb(9 14 24 / 0.97);
+
+  --glass-floating-bg: rgb(18 26 42 / 0.62);
+  --glass-floating-sheen:
+    radial-gradient(
+      120% 120% at 0% 0%,
+      rgb(200 230 255 / 0.09) 0%,
+      rgb(200 230 255 / 0.02) 38%,
+      transparent 62%
+    ),
+    linear-gradient(
+      155deg,
+      rgb(255 255 255 / 0.07) 0%,
+      rgb(255 255 255 / 0.018) 40%,
+      rgb(255 255 255 / 0) 68%
+    );
+  --glass-floating-border: rgb(190 215 255 / 0.15);
+  --glass-floating-highlight: rgb(220 235 255 / 0.24);
+  --glass-floating-shadow:
+    0 10px 26px -14px rgb(0 0 0 / 0.72), 0 2px 6px rgb(0 0 0 / 0.18),
+    inset 0 1px 0 rgb(255 255 255 / 0.085);
+  --glass-floating-fallback: rgb(18 26 42 / 0.97);
+
+  --glass-control-bg: rgb(16 23 37 / 0.7);
+  --glass-control-sheen: linear-gradient(
+    180deg,
+    rgb(200 225 255 / 0.06) 0%,
+    rgb(255 255 255 / 0) 58%
+  );
+  --glass-control-border: rgb(190 215 255 / 0.11);
+  --glass-control-shadow: inset 0 1px 0 rgb(255 255 255 / 0.065);
+  --glass-control-fallback: rgb(16 23 37 / 0.97);
+
+  --glass-tooltip-bg: rgb(9 14 24 / 0.92);
+  --glass-tooltip-sheen: linear-gradient(
+    155deg,
+    rgb(200 225 255 / 0.075) 0%,
+    rgb(255 255 255 / 0) 46%
+  );
+  --glass-tooltip-border: rgb(190 215 255 / 0.16);
+  --glass-tooltip-shadow:
+    0 18px 44px -14px rgb(0 0 0 / 0.78),
+    inset 0 1px 0 rgb(255 255 255 / 0.07);
+  --glass-tooltip-fallback: rgb(9 14 24 / 0.98);
+
+  --glass-shadow-hover:
+    0 22px 56px rgb(0 0 0 / 0.36), 0 44px 84px -40px rgb(0 0 0 / 0.8),
+    inset 0 1px 0 rgb(255 255 255 / 0.09);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--color-graphite-950);
+  }
+
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    background-color: var(--color-graphite-950);
+    color: var(--color-ink-100);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background: rgb(57 213 242 / 0.22);
+    color: var(--color-ink-50);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(57 213 242 / 0.72);
+    outline-offset: 2px;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Restrained desktop scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.14) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.14);
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgb(255 255 255 / 0.24);
+    background-clip: content-box;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    .dashboard-enter > * {
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* ------------------------------------------------------------------------
+     Atmospheric backdrop — fixed behind all content. The base gradient and
+     broad, multi-stop radial light fields build the environment; a separate
+     grid layer hints at technical instrumentation without competing with it.
+     Lighting is intentionally strongest where the dashboard glass sits so
+     every panel has something to diffuse.
+     ------------------------------------------------------------------------ */
+  .ambient-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        138deg,
+        var(--ambient-base) 0%,
+        var(--ambient-base-secondary) 32%,
+        var(--ambient-base-graphite) 58%,
+        var(--ambient-base-secondary) 78%,
+        var(--ambient-base) 100%
+      );
+  }
+
+  .ambient-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      /* Primary electric-blue illumination — center and right of the dashboard */
+      radial-gradient(
+        ellipse 68% 66% at 68% 34%,
+        rgb(var(--ambient-blue-rgb) / 0.29) 0%,
+        rgb(var(--ambient-blue-rgb) / 0.2) 24%,
+        rgb(var(--ambient-blue-rgb) / 0.1) 46%,
+        rgb(var(--ambient-blue-rgb) / 0.03) 68%,
+        rgb(var(--ambient-blue-rgb) / 0) 86%
+      ),
+      /* Secondary cyan illumination — left-center behind CPU and navigation */
+      radial-gradient(
+        ellipse 54% 62% at 21% 44%,
+        rgb(var(--ambient-cyan-rgb) / 0.24) 0%,
+        rgb(var(--ambient-cyan-rgb) / 0.16) 24%,
+        rgb(var(--ambient-cyan-rgb) / 0.07) 48%,
+        rgb(var(--ambient-cyan-rgb) / 0.015) 70%,
+        rgb(var(--ambient-cyan-rgb) / 0) 86%
+      ),
+      /* Indigo bridge — adds depth between blue and violet in the lower half */
+      radial-gradient(
+        ellipse 55% 56% at 48% 74%,
+        rgb(var(--ambient-indigo-rgb) / 0.16) 0%,
+        rgb(var(--ambient-indigo-rgb) / 0.09) 34%,
+        rgb(var(--ambient-indigo-rgb) / 0.025) 60%,
+        rgb(var(--ambient-indigo-rgb) / 0) 82%
+      ),
+      /* Restrained violet — lower-right corner depth */
+      radial-gradient(
+        ellipse 52% 50% at 92% 82%,
+        rgb(var(--ambient-violet-rgb) / 0.14) 0%,
+        rgb(var(--ambient-violet-rgb) / 0.075) 32%,
+        rgb(var(--ambient-violet-rgb) / 0.02) 58%,
+        rgb(var(--ambient-violet-rgb) / 0) 80%
+      ),
+      /* Cool-graphite central transition and soft diagonal sweep */
+      radial-gradient(
+        ellipse 66% 58% at 42% 46%,
+        rgb(var(--ambient-haze-rgb) / 0.1) 0%,
+        rgb(var(--ambient-haze-rgb) / 0.04) 44%,
+        rgb(var(--ambient-haze-rgb) / 0) 76%
+      ),
+      linear-gradient(
+        118deg,
+        rgb(var(--ambient-blue-rgb) / 0) 18%,
+        rgb(var(--ambient-blue-rgb) / 0.06) 42%,
+        rgb(var(--ambient-cyan-rgb) / 0.045) 58%,
+        rgb(var(--ambient-blue-rgb) / 0) 82%
+      );
+  }
+
+  /* Soft vignette keeps the edges graphite and blends light field boundaries. */
+  .ambient-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        ellipse 126% 112% at 48% 42%,
+        rgb(4 6 10 / 0) 50%,
+        rgb(4 6 10 / 0.18) 76%,
+        rgb(3 5 9 / 0.46) 100%
+      );
+  }
+
+  .ambient-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.022) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.022) 1px, transparent 1px);
+    background-size: 72px 72px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 82% 68% at 36% 24%,
+      black 0%,
+      rgb(0 0 0 / 0.55) 46%,
+      transparent 76%
+    );
+    mask-image: radial-gradient(
+      ellipse 82% 68% at 36% 24%,
+      black 0%,
+      rgb(0 0 0 / 0.55) 46%,
+      transparent 76%
+    );
+  }
+
+  /* ------------------------------------------------------------------------
+     Glass materials. Every surface uses the same layered recipe (translucent
+     graphite base + directional sheen + hairline border + inset top light),
+     tuned per role so the interface has depth rather than uniform opacity.
+     ------------------------------------------------------------------------ */
+  .glass-panel {
+    position: relative;
+    border: 1px solid var(--glass-primary-border);
+    border-top-color: var(--glass-primary-border-top);
+    border-radius: var(--radius-panel);
+    background-color: var(--glass-primary-bg);
+    background-image: var(--glass-primary-sheen);
+    box-shadow: var(--glass-primary-shadow);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    backdrop-filter: blur(22px) saturate(165%);
+  }
+
+  .glass-control {
+    border: 1px solid var(--glass-control-border);
+    background-color: var(--glass-control-bg);
+    background-image: var(--glass-control-sheen);
+    box-shadow: var(--glass-control-shadow);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
+  }
+
+  /* Chips, badges, and small status surfaces that float above the dashboard.
+     Optional `--glass-tint` / `--glass-tint-border` custom properties let
+     semantic statuses tint the glass without replacing the material. */
+  .glass-floating {
+    border: 1px solid var(--glass-tint-border, var(--glass-floating-border));
+    border-top-color: var(
+      --glass-tint-border,
+      var(--glass-floating-highlight)
+    );
+    background-color: var(--glass-floating-bg);
+    background-image:
+      linear-gradient(
+        var(--glass-tint, transparent),
+        var(--glass-tint, transparent)
+      ),
+      var(--glass-floating-sheen);
+    box-shadow: var(--glass-floating-shadow);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    backdrop-filter: blur(18px) saturate(165%);
+  }
+
+  .glass-sidebar {
+    border-right: 1px solid rgb(190 215 255 / 0.1);
+    background-color: var(--glass-secondary-bg);
+    background-image: var(--glass-secondary-sheen);
+    box-shadow:
+      18px 0 48px -30px rgb(0 0 0 / 0.68),
+      inset -1px 0 0 rgb(190 220 255 / 0.04),
+      inset 0 1px 0 rgb(255 255 255 / 0.06);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    backdrop-filter: blur(28px) saturate(160%);
+  }
+
+  .glass-header {
+    background-color: rgb(9 14 24 / 0.58);
+    background-image:
+      radial-gradient(
+        80% 140% at 82% 0%,
+        rgb(70 120 255 / 0.055) 0%,
+        transparent 62%
+      ),
+      linear-gradient(
+        180deg,
+        rgb(190 220 255 / 0.055) 0%,
+        rgb(255 255 255 / 0.012) 48%,
+        rgb(255 255 255 / 0) 100%
+      );
+    box-shadow:
+      0 14px 38px -26px rgb(0 0 0 / 0.72),
+      inset 0 1px 0 rgb(255 255 255 / 0.055);
+    -webkit-backdrop-filter: blur(26px) saturate(160%);
+    backdrop-filter: blur(26px) saturate(160%);
+  }
+
+  .glass-tooltip {
+    border: 1px solid var(--glass-tooltip-border);
+    border-top-color: rgb(215 232 255 / 0.22);
+    border-radius: var(--radius-control);
+    background-color: var(--glass-tooltip-bg);
+    background-image: var(--glass-tooltip-sheen);
+    box-shadow: var(--glass-tooltip-shadow);
+    -webkit-backdrop-filter: blur(20px) saturate(155%);
+    backdrop-filter: blur(20px) saturate(155%);
+  }
+
+  /* ------------------------------------------------------------------------
+     Dashboard panel grid. Below desktop the panels stack and size naturally;
+     from 1280px up all four panels occupy an equal 2 × 2 matrix with identical
+     widths and row heights, while chart bodies flex to fill their panels.
+     ------------------------------------------------------------------------ */
+  .dashboard-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .chart-canvas {
+    height: 232px;
+    width: 100%;
+  }
+
+  @media (min-width: 1280px) {
+    .dashboard-panels {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, 29rem);
+    }
+
+    .dashboard-panels .chart-canvas {
+      height: auto;
+      flex: 1 1 0%;
+      min-height: 0;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Motion. Hover elevation is subtle and opt-in via prefers-reduced-motion.
+     The dashboard entrance uses `backwards` so no transform lingers after it
+     completes (keeps descendants free of unnecessary stacking contexts).
+     ------------------------------------------------------------------------ */
+  .panel-interactive {
+    transition:
+      transform 220ms var(--ease-out-soft),
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .panel-interactive:hover {
+    border-color: rgb(190 215 255 / 0.2);
+    border-top-color: rgb(220 238 255 / 0.28);
+    box-shadow: var(--glass-shadow-hover);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .panel-interactive:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  @keyframes dashboard-rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .dashboard-enter > * {
+    animation: dashboard-rise 440ms var(--ease-out-soft) backwards;
+  }
+
+  .dashboard-enter > *:nth-child(2) {
+    animation-delay: 45ms;
+  }
+
+  .dashboard-enter > *:nth-child(3) {
+    animation-delay: 90ms;
+  }
+
+  .dashboard-enter > *:nth-child(4) {
+    animation-delay: 135ms;
+  }
+
+  /* Restrained glow on primary chart strokes (applied to the Recharts Area). */
+  .chart-line-glow-cyan {
+    color: var(--color-brand-cyan);
+  }
+
+  .chart-line-glow-blue {
+    color: var(--color-brand-blue);
+  }
+
+  .chart-line-glow-cyan .recharts-area-curve,
+  .chart-line-glow-blue .recharts-area-curve {
+    filter: drop-shadow(
+      0 0 3px color-mix(in srgb, currentColor 36%, transparent)
+    );
+  }
+
+  /* Numeric readouts: tabular figures prevent layout shift while values tick. */
+  .metric {
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Reasonable fallbacks when backdrop blur is unavailable or transparency is
+   reduced: surfaces become denser without losing contrast or legibility. */
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .glass-panel {
+    background-color: var(--glass-primary-fallback);
+  }
+
+  .glass-control {
+    background-color: var(--glass-control-fallback);
+  }
+
+  .glass-floating {
+    background-color: var(--glass-floating-fallback);
+  }
+
+  .glass-sidebar {
+    background-color: var(--glass-secondary-fallback);
+  }
+
+  .glass-header {
+    background-color: var(--glass-secondary-fallback);
+  }
+
+  .glass-tooltip {
+    background-color: var(--glass-tooltip-fallback);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel {
+    background-color: rgb(16 23 36 / 0.97);
+  }
+
+  .glass-control {
+    background-color: rgb(16 23 37 / 0.98);
+  }
+
+  .glass-floating {
+    background-color: rgb(18 26 42 / 0.98);
+  }
+
+  .glass-sidebar {
+    background-color: rgb(9 14 24 / 0.98);
+  }
+
+  .glass-header {
+    background-color: rgb(9 14 24 / 0.98);
+  }
+
+  .glass-tooltip {
+    background-color: rgb(9 14 24 / 0.99);
+  }
+}
