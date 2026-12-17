@@ -25,7 +25,7 @@ function Progress({
       data-slot="progress"
       value={safeValue}
       className={cn(
-        "relative h-1 w-full overflow-hidden rounded-full bg-white/[0.055] shadow-[inset_0_1px_2px_rgb(0_0_0/0.35)] ring-1 ring-inset ring-white/[0.04]",
+        "relative h-1 w-full rounded-full bg-white/[0.08] shadow-[inset_0_1px_2px_rgb(0_0_0/0.35)] ring-1 ring-inset ring-white/[0.05]",
         className,
       )}
       {...props}
@@ -33,10 +33,13 @@ function Progress({
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
         className={cn(
-          "h-full w-full flex-1 rounded-full transition-transform duration-700 ease-[var(--ease-out-soft)] will-change-transform",
+          "h-full w-full flex-1 rounded-full transition-[transform,opacity] duration-700 ease-[var(--ease-out-soft)] will-change-transform",
           indicatorClassName,
         )}
-        style={{ transform: `translateX(-${100 - safeValue}%)` }}
+        style={{
+          transform: `translateX(-${100 - safeValue}%)`,
+          opacity: safeValue > 0 ? 1 : 0,
+        }}
       />
     </ProgressPrimitive.Root>
   );

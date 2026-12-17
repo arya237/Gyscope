@@ -72,7 +72,7 @@ export function ResourceCards({ snapshot }: ResourceCardsProps) {
 
       <ResourceCard
         icon={MemoryStick}
-        accent="blue"
+        accent="indigo"
         title="Memory"
         subtitle="Physical memory"
         value={memory.usage.toFixed(1)}
@@ -101,7 +101,7 @@ export function ResourceCards({ snapshot }: ResourceCardsProps) {
       {gpu ? (
         <ResourceCard
           icon={Gpu}
-          accent="indigo"
+          accent="violet"
           title="GPU"
           subtitle={gpuSubtitle}
           value={gpu.usage.toFixed(1)}
@@ -112,7 +112,6 @@ export function ResourceCards({ snapshot }: ResourceCardsProps) {
                 <TooltipTrigger asChild>
                   <span
                     tabIndex={0}
-                    title={gpu.name}
                     className="block cursor-default truncate rounded-sm font-medium text-ink-200 outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan/60"
                   >
                     {gpu.name}
@@ -149,10 +148,7 @@ export function ResourceCards({ snapshot }: ResourceCardsProps) {
                 </TooltipContent>
               </Tooltip>
             ) : (
-              <span
-                className="block truncate font-medium text-ink-200"
-                title={gpu.name}
-              >
+              <span className="block truncate font-medium text-ink-200">
                 {gpu.name}
               </span>
             )
@@ -186,7 +182,7 @@ export function ResourceCards({ snapshot }: ResourceCardsProps) {
       ) : (
         <ResourceCard
           icon={Gpu}
-          accent="indigo"
+          accent="violet"
           title="GPU"
           subtitle="No compatible device"
           value="—"
@@ -200,7 +196,7 @@ export function ResourceCards({ snapshot }: ResourceCardsProps) {
 
       <ResourceCard
         icon={HardDrive}
-        accent="violet"
+        accent="blue"
         title="Disk"
         subtitle="Root filesystem"
         value={disk.usage.toFixed(1)}

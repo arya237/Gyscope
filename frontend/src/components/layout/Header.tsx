@@ -19,20 +19,20 @@ const statusToneStyles: Record<
   { pill: string; dot: string }
 > = {
   info: {
-    pill: "[--glass-tint:rgba(57,213,242,0.07)] [--glass-tint-border:rgba(57,213,242,0.24)] text-brand-cyan",
-    dot: "bg-brand-cyan shadow-[0_0_9px_rgba(57,213,242,0.5)]",
+    pill: "[--glass-tint:rgba(34,211,238,0.08)] [--glass-tint-border:rgba(34,211,238,0.26)] text-brand-cyan",
+    dot: "bg-brand-cyan shadow-[0_0_9px_rgba(34,211,238,0.55)]",
   },
   healthy: {
-    pill: "[--glass-tint:rgba(52,211,153,0.075)] [--glass-tint-border:rgba(52,211,153,0.24)] text-status-healthy",
-    dot: "bg-status-healthy shadow-[0_0_9px_rgba(52,211,153,0.5)]",
+    pill: "[--glass-tint:rgba(52,211,153,0.08)] [--glass-tint-border:rgba(52,211,153,0.26)] text-status-healthy",
+    dot: "bg-status-healthy shadow-[0_0_9px_rgba(52,211,153,0.55)]",
   },
   warning: {
-    pill: "[--glass-tint:rgba(251,191,36,0.08)] [--glass-tint-border:rgba(251,191,36,0.25)] text-status-warning",
-    dot: "bg-status-warning shadow-[0_0_9px_rgba(251,191,36,0.48)]",
+    pill: "[--glass-tint:rgba(251,191,36,0.09)] [--glass-tint-border:rgba(251,191,36,0.28)] text-status-warning",
+    dot: "bg-status-warning shadow-[0_0_9px_rgba(251,191,36,0.52)]",
   },
   critical: {
-    pill: "[--glass-tint:rgba(251,113,133,0.085)] [--glass-tint-border:rgba(251,113,133,0.26)] text-status-critical",
-    dot: "bg-status-critical shadow-[0_0_9px_rgba(251,113,133,0.48)]",
+    pill: "[--glass-tint:rgba(251,113,133,0.09)] [--glass-tint-border:rgba(251,113,133,0.28)] text-status-critical",
+    dot: "bg-status-critical shadow-[0_0_9px_rgba(251,113,133,0.52)]",
   },
 };
 

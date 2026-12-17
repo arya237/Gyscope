@@ -3,9 +3,9 @@ import type * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * shadcn/ui-style Card primitives, restyled around Gyscope's primary graphite
- * glass surface. Panels use a 16px radius and translucent material layered
- * above the ambient backdrop.
+ * shadcn/ui-style Card primitives, restyled around Gyscope's primary
+ * Midnight Liquid Glass surface. Panels use a 16px radius and translucent
+ * material layered above the ambient backdrop.
  */
 function Card({ className, ...props }: React.ComponentProps<"div">) {
   return (

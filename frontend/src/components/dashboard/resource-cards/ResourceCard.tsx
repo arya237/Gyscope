@@ -10,7 +10,7 @@ export type ResourceAccent = "cyan" | "blue" | "indigo" | "violet";
 
 /**
  * Accent tokens per metric. Full literal class strings so Tailwind can see
- * them statically. Accents tint the icon tile, a top hairline, a faint corner
+ * them statically. Accents tint the icon badge, a top hairline, a faint corner
  * wash, and the thin meter — never large surfaces.
  */
 const accentStyles: Record<
@@ -18,30 +18,35 @@ const accentStyles: Record<
   { tile: string; hairline: string; wash: string; bar: string }
 > = {
   cyan: {
-    tile: "border-brand-cyan/30 bg-gradient-to-br from-brand-cyan/[0.18] via-brand-cyan/[0.06] to-transparent text-brand-cyan shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_8px_20px_-12px_var(--color-brand-cyan)]",
-    hairline: "via-brand-cyan/55",
-    wash: "from-brand-cyan/[0.11]",
-    bar: "from-brand-cyan/45 via-brand-cyan/80 to-brand-cyan text-brand-cyan",
+    tile: "bg-brand-cyan/[0.10] text-brand-cyan",
+    hairline: "via-brand-cyan/60",
+    wash: "from-brand-cyan/[0.10]",
+    bar: "from-brand-cyan/50 via-brand-cyan/85 to-brand-cyan text-brand-cyan",
   },
   blue: {
-    tile: "border-brand-blue/30 bg-gradient-to-br from-brand-blue/[0.18] via-brand-blue/[0.06] to-transparent text-brand-blue shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_8px_20px_-12px_var(--color-brand-blue)]",
-    hairline: "via-brand-blue/55",
-    wash: "from-brand-blue/[0.11]",
-    bar: "from-brand-blue/45 via-brand-blue/80 to-brand-blue text-brand-blue",
+    tile: "bg-brand-blue/[0.10] text-brand-blue",
+    hairline: "via-brand-blue/60",
+    wash: "from-brand-blue/[0.10]",
+    bar: "from-brand-blue/50 via-brand-blue/85 to-brand-blue text-brand-blue",
   },
   indigo: {
-    tile: "border-brand-indigo/35 bg-gradient-to-br from-brand-indigo/[0.2] via-brand-indigo/[0.07] to-transparent text-brand-indigo shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_8px_20px_-12px_var(--color-brand-indigo)]",
-    hairline: "via-brand-indigo/55",
-    wash: "from-brand-indigo/[0.12]",
-    bar: "from-brand-indigo/45 via-brand-indigo/80 to-brand-indigo text-brand-indigo",
+    tile: "bg-brand-indigo/[0.12] text-brand-indigo",
+    hairline: "via-brand-indigo/60",
+    wash: "from-brand-indigo/[0.11]",
+    bar: "from-brand-indigo/50 via-brand-indigo/85 to-brand-indigo text-brand-indigo",
   },
   violet: {
-    tile: "border-brand-violet/30 bg-gradient-to-br from-brand-violet/[0.18] via-brand-violet/[0.06] to-transparent text-brand-violet shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_8px_20px_-12px_var(--color-brand-violet)]",
-    hairline: "via-brand-violet/50",
-    wash: "from-brand-violet/[0.1]",
-    bar: "from-brand-violet/45 via-brand-violet/80 to-brand-violet text-brand-violet",
+    tile: "bg-brand-violet/[0.11] text-brand-violet",
+    hairline: "via-brand-violet/55",
+    wash: "from-brand-violet/[0.10]",
+    bar: "from-brand-violet/50 via-brand-violet/85 to-brand-violet text-brand-violet",
   },
 };
+
+/** ≥ 75% utilization turns the meter into a cyan → amber warning gradient. */
+const WARNING_THRESHOLD = 75;
+const warningBar =
+  "from-[#38bdf8] via-[#f59e0b] to-[#fbbf24] text-[#fbbf24]";
 
 interface ResourceCardProps {
   icon: LucideIcon;
@@ -82,11 +87,14 @@ export function ResourceCard({
   className,
 }: ResourceCardProps) {
   const palette = accentStyles[accent];
+  const isWarning = usage >= WARNING_THRESHOLD;
 
   return (
     <Card
       className={cn(
         "panel-interactive group relative h-full overflow-hidden p-5",
+        isWarning &&
+          "[--glass-tint:rgba(245,158,11,0.09)] [--glass-tint-border:rgba(251,191,36,0.30)]",
         className,
       )}
     >
@@ -95,7 +103,7 @@ export function ResourceCard({
         aria-hidden="true"
         className={cn(
           "pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent to-transparent opacity-80 transition-opacity duration-200 group-hover:opacity-100",
-          palette.hairline,
+          isWarning ? "via-[#fbbf24]/60" : palette.hairline,
         )}
       />
       {/* Faint accent wash in the upper-right corner */}
@@ -103,7 +111,7 @@ export function ResourceCard({
         aria-hidden="true"
         className={cn(
           "pointer-events-none absolute -right-16 -top-24 size-44 rounded-full bg-gradient-to-br to-transparent opacity-90 blur-2xl",
-          palette.wash,
+          isWarning ? "from-[#f59e0b]/[0.10]" : palette.wash,
         )}
       />
 
@@ -111,7 +119,7 @@ export function ResourceCard({
         <div className="flex min-w-0 items-center gap-2.5">
           <span
             className={cn(
-              "flex size-9 shrink-0 items-center justify-center rounded-[11px] border",
+              "glass-icon-badge flex size-9 shrink-0 items-center justify-center rounded-[11px]",
               palette.tile,
             )}
           >
@@ -154,8 +162,8 @@ export function ResourceCard({
             aria-label={meterLabel}
             className="h-1"
             indicatorClassName={cn(
-              "bg-gradient-to-r shadow-[0_0_12px_-2px_currentColor]",
-              palette.bar,
+              "bg-gradient-to-r shadow-[0_0_12px_-1px_currentColor]",
+              isWarning ? warningBar : palette.bar,
             )}
           />
         </div>

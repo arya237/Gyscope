@@ -117,12 +117,12 @@ export function CpuUsageChart({
                 <stop
                   offset="0%"
                   stopColor={chartColors.cyan}
-                  stopOpacity={0.24}
+                  stopOpacity={0.2}
                 />
                 <stop
                   offset="55%"
                   stopColor={chartColors.cyan}
-                  stopOpacity={0.07}
+                  stopOpacity={0.055}
                 />
                 <stop
                   offset="100%"

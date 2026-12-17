@@ -81,7 +81,7 @@ export function ProcessTable({
         <span className="mt-0.5 inline-flex shrink-0 items-center gap-1.5 text-[11px] text-ink-400">
           <span
             aria-hidden="true"
-            className="size-1.5 rounded-full bg-brand-cyan shadow-[0_0_8px_rgba(57,213,242,0.55)]"
+            className="size-1.5 rounded-full bg-brand-cyan shadow-[0_0_8px_rgba(34,211,238,0.55)]"
           />
           <span className="metric font-medium text-ink-200">
             {displayed.length}
@@ -104,25 +104,25 @@ export function ProcessTable({
                 <tr>
                   <th
                     scope="col"
-                    className="sticky top-0 z-10 border-b border-white/[0.07] bg-[rgb(14_22_38/0.82)] py-2.5 pl-4 pr-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-400 backdrop-blur-md sm:pl-5 sm:pr-3"
+                    className="sticky top-0 z-10 border-b border-white/[0.06] bg-[rgb(10_18_34/0.82)] py-2.5 pl-4 pr-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-400 backdrop-blur-md sm:pl-5 sm:pr-3"
                   >
                     Process
                   </th>
                   <th
                     scope="col"
-                    className="sticky top-0 z-10 border-b border-white/[0.07] bg-[rgb(14_22_38/0.82)] px-2 py-2.5 text-right text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-400 backdrop-blur-md sm:px-3"
+                    className="sticky top-0 z-10 border-b border-white/[0.06] bg-[rgb(10_18_34/0.82)] px-2 py-2.5 text-right text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-400 backdrop-blur-md sm:px-3"
                   >
                     PID
                   </th>
                   <th
                     scope="col"
-                    className="sticky top-0 z-10 border-b border-white/[0.07] bg-[rgb(14_22_38/0.82)] px-2 py-2.5 text-right text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-400 backdrop-blur-md sm:px-3"
+                    className="sticky top-0 z-10 border-b border-white/[0.06] bg-[rgb(10_18_34/0.82)] px-2 py-2.5 text-right text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-400 backdrop-blur-md sm:px-3"
                   >
                     CPU
                   </th>
                   <th
                     scope="col"
-                    className="sticky top-0 z-10 border-b border-white/[0.07] bg-[rgb(14_22_38/0.82)] py-2.5 pl-2 pr-4 text-right text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-400 backdrop-blur-md sm:pl-3 sm:pr-5"
+                    className="sticky top-0 z-10 border-b border-white/[0.06] bg-[rgb(10_18_34/0.82)] py-2.5 pl-2 pr-4 text-right text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-400 backdrop-blur-md sm:pl-3 sm:pr-5"
                   >
                     Memory
                   </th>
@@ -143,7 +143,7 @@ export function ProcessTable({
                         <div className="flex items-center gap-2 sm:gap-2.5">
                           <span
                             aria-hidden="true"
-                            className="flex size-6 shrink-0 items-center justify-center rounded-[7px] border border-white/[0.08] bg-gradient-to-br from-white/[0.07] to-white/[0.02] text-[10px] font-semibold text-ink-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                            className="glass-icon-badge flex size-6 shrink-0 items-center justify-center rounded-[7px] bg-white/[0.04] text-[10px] font-semibold text-ink-200"
                           >
                             {processMonogram(process.name)}
                           </span>
