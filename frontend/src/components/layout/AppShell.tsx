@@ -18,7 +18,7 @@ interface AppShellProps {
 }
 
 /**
- * Application shell: graphite ambient backdrop, persistent desktop sidebar /
+ * Application shell: midnight ambient backdrop, persistent desktop sidebar /
  * compact rail, sticky glass header, and the responsive main content column.
  */
 export function AppShell({
@@ -37,7 +37,7 @@ export function AppShell({
 
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[10px] focus:border focus:border-brand-cyan/40 focus:bg-graphite-800 focus:px-4 focus:py-2 focus:text-[13px] focus:font-medium focus:text-ink-50 focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[10px] focus:border focus:border-brand-cyan/40 focus:bg-midnight-800 focus:px-4 focus:py-2 focus:text-[13px] focus:font-medium focus:text-ink-50 focus:shadow-lg"
       >
         Skip to main content
       </a>

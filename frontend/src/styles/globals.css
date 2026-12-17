@@ -2,10 +2,16 @@
 @import "tw-animate-css";
 
 /* ==========================================================================
-   Gyscope Design System — Premium Atmospheric Graphite Glass
+   Gyscope Design System — Midnight Liquid Glass
    Single source of truth for color, typography, glass materials, ambient
    lighting, and motion. Recharts SVG values mirror these tokens in
    src/components/charts/chartTheme.ts.
+
+   Layers:
+     0  .ambient-backdrop  — midnight navy canvas + three static light blooms
+     1  .glass-sidebar / .glass-header — smoked structural glass
+     2  .glass-panel       — dashboard cards (specular edge + floating depth)
+     3  .glass-floating / .glass-nav-active / .glass-popover — elevated pills
    ========================================================================== */
 
 @theme {
@@ -17,18 +23,19 @@
     ui-monospace, "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Menlo,
     monospace;
 
-  /* Graphite surfaces */
-  --color-graphite-950: #090b10;
-  --color-graphite-900: #0c1017;
-  --color-graphite-850: #111722;
-  --color-graphite-800: #141a24;
-  --color-graphite-700: #1b222e;
+  /* Midnight navy surfaces */
+  --color-midnight-950: #060b16;
+  --color-midnight-900: #0a1224;
+  --color-midnight-850: #0d172b;
+  --color-midnight-800: #111d33;
+  --color-midnight-700: #182742;
 
-  /* Accents — cyan leads; blue, indigo, and violet are selective */
-  --color-brand-cyan: #39d5f2;
-  --color-brand-blue: #657bff;
-  --color-brand-indigo: #7775e8;
-  --color-brand-violet: #9b8afb;
+  /* Accents — cyan leads; blue, indigo, violet, and amber are semantic */
+  --color-brand-cyan: #22d3ee;
+  --color-brand-blue: #38bdf8;
+  --color-brand-indigo: #818cf8;
+  --color-brand-violet: #a78bfa;
+  --color-brand-amber: #fbbf24;
 
   /* Status — only used to communicate state */
   --color-status-healthy: #34d399;
@@ -36,20 +43,20 @@
   --color-status-critical: #fb7185;
   --color-status-info: #60a5fa;
 
-  /* Text ramp, calibrated for contrast on graphite glass */
-  --color-ink-50: #f4f7fb;
-  --color-ink-100: #e7edf5;
-  --color-ink-200: #c9d4e2;
-  --color-ink-300: #a8b6c9;
-  --color-ink-400: #93a3b9;
-  --color-ink-500: #8797af;
-  --color-ink-600: #66768c;
+  /* Text ramp, calibrated for contrast on midnight glass */
+  --color-ink-50: #f8fafc;
+  --color-ink-100: #e2e8f0;
+  --color-ink-200: #cbd5e1;
+  --color-ink-300: #b6c2d2;
+  --color-ink-400: #94a3b8;
+  --color-ink-500: #7c8ca3;
+  --color-ink-600: #64748b;
 
   /* Translucent hairlines and glass borders */
-  --color-line-faint: rgb(255 255 255 / 0.045);
+  --color-line-faint: rgb(255 255 255 / 0.04);
   --color-line-subtle: rgb(255 255 255 / 0.06);
   --color-line: rgb(255 255 255 / 0.09);
-  --color-line-strong: rgb(255 255 255 / 0.14);
+  --color-line-strong: rgb(255 255 255 / 0.16);
 
   /* Breakpoints (Tailwind defaults + extra-narrow phone) */
   --breakpoint-xs: 23.75rem;
@@ -63,128 +70,113 @@
 
   /* Ambient depth */
   --shadow-panel:
-    inset 0 1px 0 0 rgb(255 255 255 / 0.07), 0 14px 42px rgb(0 0 0 / 0.28),
-    0 34px 70px -40px rgb(0 0 0 / 0.7);
+    inset 0 1px 0 0 rgb(255 255 255 / 0.26),
+    inset 0 0 24px rgb(148 197 255 / 0.04),
+    0 12px 32px -4px rgb(0 0 0 / 0.45), 0 4px 12px -2px rgb(0 0 0 / 0.25);
 }
 
 :root {
   /* ------------------------------------------------------------------------
-     Atmosphere — graphite foundation with broad, gradual cyan, blue, violet,
-     and cool-haze light fields. RGB triplets are composed with alpha in the
-     ambient layer below.
+     Atmosphere — deep midnight navy foundation. The three blooms below are
+     the only light sources; every glass surface diffuses one of them.
      ------------------------------------------------------------------------ */
-  --ambient-base: #090b10;
-  --ambient-base-secondary: #0c111b;
-  --ambient-base-graphite: #111a29;
-  --ambient-cyan-rgb: 35 195 235;
-  --ambient-blue-rgb: 45 95 255;
-  --ambient-indigo-rgb: 95 85 235;
-  --ambient-violet-rgb: 145 90 255;
-  --ambient-haze-rgb: 108 148 196;
+  --ambient-base: #060b16;
+  --ambient-base-secondary: #0a1224;
+  --ambient-cyan-rgb: 14 165 233;
+  --ambient-blue-rgb: 37 99 235;
+  --ambient-indigo-rgb: 99 102 241;
 
   /* ------------------------------------------------------------------------
-     Glass materials — referenced only by the reusable material classes in
-     @layer components. Primary = panels, secondary = shell, floating =
-     chips/status/badges, control = compact controls, tooltip = dense overlay.
+     Level 1 — structural smoked glass (sidebar + header)
      ------------------------------------------------------------------------ */
-  --glass-primary-bg: rgb(17 24 38 / 0.56);
-  --glass-primary-sheen:
-    radial-gradient(
-      120% 90% at 0% 0%,
-      rgb(190 220 255 / 0.075) 0%,
-      rgb(190 220 255 / 0.02) 34%,
-      rgb(190 220 255 / 0) 58%
-    ),
-    linear-gradient(
-      152deg,
-      rgb(255 255 255 / 0.055) 0%,
-      rgb(255 255 255 / 0.012) 30%,
-      rgb(120 160 255 / 0.025) 72%,
-      rgb(90 170 255 / 0.045) 100%
-    );
-  --glass-primary-border: rgb(190 215 255 / 0.13);
-  --glass-primary-border-top: rgb(215 232 255 / 0.22);
-  --glass-primary-shadow:
-    0 14px 45px rgb(0 0 0 / 0.3), 0 36px 78px -42px rgb(0 0 0 / 0.78),
-    inset 0 1px 0 rgb(255 255 255 / 0.075);
-  --glass-primary-fallback: rgb(16 23 36 / 0.96);
-
-  --glass-secondary-bg: rgb(9 14 24 / 0.6);
-  --glass-secondary-sheen:
-    radial-gradient(
-      120% 70% at 0% 0%,
-      rgb(140 205 245 / 0.045) 0%,
-      transparent 58%
-    ),
-    linear-gradient(
-      180deg,
-      rgb(190 220 255 / 0.055) 0%,
-      rgb(255 255 255 / 0.012) 38%,
-      rgb(255 255 255 / 0) 100%
-    );
+  --glass-secondary-bg: rgb(11 18 34 / 0.55);
+  --glass-secondary-sheen: linear-gradient(
+    145deg,
+    rgb(255 255 255 / 0.05) 0%,
+    rgb(255 255 255 / 0.01) 45%,
+    rgb(255 255 255 / 0.02) 100%
+  );
   --glass-secondary-shadow:
-    0 14px 40px -22px rgb(0 0 0 / 0.66), inset 0 1px 0 rgb(255 255 255 / 0.06);
-  --glass-secondary-fallback: rgb(9 14 24 / 0.97);
+    18px 0 48px -30px rgb(0 0 0 / 0.68), inset -1px 0 0 rgb(190 220 255 / 0.04),
+    inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --glass-secondary-fallback: rgb(9 15 28 / 0.97);
 
-  --glass-floating-bg: rgb(18 26 42 / 0.62);
-  --glass-floating-sheen:
-    radial-gradient(
-      120% 120% at 0% 0%,
-      rgb(200 230 255 / 0.09) 0%,
-      rgb(200 230 255 / 0.02) 38%,
-      transparent 62%
-    ),
-    linear-gradient(
-      155deg,
-      rgb(255 255 255 / 0.07) 0%,
-      rgb(255 255 255 / 0.018) 40%,
-      rgb(255 255 255 / 0) 68%
-    );
-  --glass-floating-border: rgb(190 215 255 / 0.15);
-  --glass-floating-highlight: rgb(220 235 255 / 0.24);
+  /* ------------------------------------------------------------------------
+     Level 2 — dashboard cards. One diagonal glossy reflection over smoked
+     navy depth, a luminous rim, and a layered specular + floating shadow.
+     ------------------------------------------------------------------------ */
+  --glass-primary-sheen: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.09) 0%,
+    rgb(15 23 42 / 0.42) 38%,
+    rgb(10 17 34 / 0.52) 100%
+  );
+  --glass-primary-border: rgb(255 255 255 / 0.11);
+  --glass-primary-border-top: rgb(255 255 255 / 0.24);
+  --glass-primary-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.26),
+    inset 0 0 24px rgb(148 197 255 / 0.04),
+    0 12px 32px -4px rgb(0 0 0 / 0.45), 0 4px 12px -2px rgb(0 0 0 / 0.25);
+  --glass-primary-fallback: rgb(11 18 34 / 0.97);
+
+  /* ------------------------------------------------------------------------
+     Level 3 — floating pills, badges, active navigation.
+     Optional `--glass-tint` / `--glass-tint-border` custom properties let
+     semantic statuses tint the glass without replacing the material.
+     ------------------------------------------------------------------------ */
+  --glass-floating-sheen: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.13) 0%,
+    rgb(255 255 255 / 0.04) 100%
+  );
+  --glass-floating-border: rgb(255 255 255 / 0.16);
+  --glass-floating-highlight: rgb(255 255 255 / 0.3);
   --glass-floating-shadow:
-    0 10px 26px -14px rgb(0 0 0 / 0.72), 0 2px 6px rgb(0 0 0 / 0.18),
-    inset 0 1px 0 rgb(255 255 255 / 0.085);
-  --glass-floating-fallback: rgb(18 26 42 / 0.97);
+    inset 0 1px 0 rgb(255 255 255 / 0.3), 0 4px 14px rgb(0 0 0 / 0.25);
+  --glass-floating-fallback: rgb(18 27 45 / 0.97);
 
-  --glass-control-bg: rgb(16 23 37 / 0.7);
+  /* Dense overlays (GPU popover, tooltips) — higher opacity so text never
+     clashes with live charts underneath. */
+  --glass-popover-bg: rgb(12 20 38 / 0.9);
+  --glass-popover-sheen: linear-gradient(
+    145deg,
+    rgb(22 34 58 / 0.84) 0%,
+    rgb(12 20 38 / 0.9) 100%
+  );
+  --glass-popover-border: rgb(255 255 255 / 0.18);
+  --glass-popover-highlight: rgb(255 255 255 / 0.3);
+  --glass-popover-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28), 0 20px 44px rgb(0 0 0 / 0.55);
+  --glass-popover-fallback: rgb(10 17 33 / 0.98);
+
+  /* Compact controls */
+  --glass-control-bg: rgb(16 24 40 / 0.62);
   --glass-control-sheen: linear-gradient(
     180deg,
-    rgb(200 225 255 / 0.06) 0%,
-    rgb(255 255 255 / 0) 58%
+    rgb(200 225 255 / 0.07) 0%,
+    rgb(255 255 255 / 0) 60%
   );
-  --glass-control-border: rgb(190 215 255 / 0.11);
-  --glass-control-shadow: inset 0 1px 0 rgb(255 255 255 / 0.065);
-  --glass-control-fallback: rgb(16 23 37 / 0.97);
-
-  --glass-tooltip-bg: rgb(9 14 24 / 0.92);
-  --glass-tooltip-sheen: linear-gradient(
-    155deg,
-    rgb(200 225 255 / 0.075) 0%,
-    rgb(255 255 255 / 0) 46%
-  );
-  --glass-tooltip-border: rgb(190 215 255 / 0.16);
-  --glass-tooltip-shadow:
-    0 18px 44px -14px rgb(0 0 0 / 0.78),
-    inset 0 1px 0 rgb(255 255 255 / 0.07);
-  --glass-tooltip-fallback: rgb(9 14 24 / 0.98);
+  --glass-control-border: rgb(255 255 255 / 0.1);
+  --glass-control-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --glass-control-fallback: rgb(16 24 40 / 0.97);
 
   --glass-shadow-hover:
-    0 22px 56px rgb(0 0 0 / 0.36), 0 44px 84px -40px rgb(0 0 0 / 0.8),
-    inset 0 1px 0 rgb(255 255 255 / 0.09);
+    inset 0 1px 0 0 rgb(255 255 255 / 0.32),
+    inset 0 0 28px rgb(148 197 255 / 0.06),
+    0 18px 44px -6px rgb(0 0 0 / 0.5), 0 6px 16px -2px rgb(0 0 0 / 0.3);
 }
 
 @layer base {
   html {
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
-    background-color: var(--color-graphite-950);
+    background-color: var(--color-midnight-950);
   }
 
   body {
     min-height: 100dvh;
     margin: 0;
-    background-color: var(--color-graphite-950);
+    background-color: var(--color-midnight-950);
     color: var(--color-ink-100);
     font-family: var(--font-sans);
     font-size: 14px;
@@ -196,12 +188,12 @@
   }
 
   ::selection {
-    background: rgb(57 213 242 / 0.22);
+    background: rgb(34 211 238 / 0.24);
     color: var(--color-ink-50);
   }
 
   :focus-visible {
-    outline: 2px solid rgb(57 213 242 / 0.72);
+    outline: 2px solid rgb(34 211 238 / 0.72);
     outline-offset: 2px;
   }
 
@@ -212,7 +204,7 @@
   /* Restrained desktop scrollbars */
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgb(255 255 255 / 0.14) transparent;
+    scrollbar-color: rgb(255 255 255 / 0.16) transparent;
   }
 
   *::-webkit-scrollbar {
@@ -227,12 +219,12 @@
   *::-webkit-scrollbar-thumb {
     border: 2px solid transparent;
     border-radius: 999px;
-    background: rgb(255 255 255 / 0.14);
+    background: rgb(255 255 255 / 0.16);
     background-clip: content-box;
   }
 
   *::-webkit-scrollbar-thumb:hover {
-    background: rgb(255 255 255 / 0.24);
+    background: rgb(255 255 255 / 0.26);
     background-clip: content-box;
   }
 
@@ -254,11 +246,9 @@
 
 @layer components {
   /* ------------------------------------------------------------------------
-     Atmospheric backdrop — fixed behind all content. The base gradient and
-     broad, multi-stop radial light fields build the environment; a separate
-     grid layer hints at technical instrumentation without competing with it.
-     Lighting is intentionally strongest where the dashboard glass sits so
-     every panel has something to diffuse.
+     Layer 0 — Midnight navy canvas. Three large, heavily blurred radial
+     blooms sit behind every glass panel so translucency has light to
+     refract. Completely stationary: no animation, no repaint per tick.
      ------------------------------------------------------------------------ */
   .ambient-backdrop {
     position: fixed;
@@ -267,91 +257,67 @@
     overflow: hidden;
     pointer-events: none;
     background:
+      /* Top-right / upper-center — deep oceanic cyan-blue */
+      radial-gradient(
+        ellipse 62% 58% at 74% 2%,
+        rgb(var(--ambient-cyan-rgb) / 0.16) 0%,
+        rgb(var(--ambient-cyan-rgb) / 0.07) 38%,
+        rgb(var(--ambient-cyan-rgb) / 0) 72%
+      ),
+      /* Center-left — rich cobalt blue */
+      radial-gradient(
+        ellipse 58% 62% at 4% 48%,
+        rgb(var(--ambient-blue-rgb) / 0.14) 0%,
+        rgb(var(--ambient-blue-rgb) / 0.06) 40%,
+        rgb(var(--ambient-blue-rgb) / 0) 74%
+      ),
+      /* Bottom-right — subtle indigo-violet */
+      radial-gradient(
+        ellipse 56% 56% at 92% 94%,
+        rgb(var(--ambient-indigo-rgb) / 0.12) 0%,
+        rgb(var(--ambient-indigo-rgb) / 0.05) 40%,
+        rgb(var(--ambient-indigo-rgb) / 0) 74%
+      ),
       linear-gradient(
-        138deg,
+        160deg,
         var(--ambient-base) 0%,
-        var(--ambient-base-secondary) 32%,
-        var(--ambient-base-graphite) 58%,
-        var(--ambient-base-secondary) 78%,
+        var(--ambient-base-secondary) 52%,
         var(--ambient-base) 100%
       );
   }
 
+  /* Soft vignette keeps the canvas edges deep navy. */
   .ambient-backdrop::before {
     content: "";
     position: absolute;
     inset: 0;
-    background:
-      /* Primary electric-blue illumination — center and right of the dashboard */
-      radial-gradient(
-        ellipse 68% 66% at 68% 34%,
-        rgb(var(--ambient-blue-rgb) / 0.29) 0%,
-        rgb(var(--ambient-blue-rgb) / 0.2) 24%,
-        rgb(var(--ambient-blue-rgb) / 0.1) 46%,
-        rgb(var(--ambient-blue-rgb) / 0.03) 68%,
-        rgb(var(--ambient-blue-rgb) / 0) 86%
-      ),
-      /* Secondary cyan illumination — left-center behind CPU and navigation */
-      radial-gradient(
-        ellipse 54% 62% at 21% 44%,
-        rgb(var(--ambient-cyan-rgb) / 0.24) 0%,
-        rgb(var(--ambient-cyan-rgb) / 0.16) 24%,
-        rgb(var(--ambient-cyan-rgb) / 0.07) 48%,
-        rgb(var(--ambient-cyan-rgb) / 0.015) 70%,
-        rgb(var(--ambient-cyan-rgb) / 0) 86%
-      ),
-      /* Indigo bridge — adds depth between blue and violet in the lower half */
-      radial-gradient(
-        ellipse 55% 56% at 48% 74%,
-        rgb(var(--ambient-indigo-rgb) / 0.16) 0%,
-        rgb(var(--ambient-indigo-rgb) / 0.09) 34%,
-        rgb(var(--ambient-indigo-rgb) / 0.025) 60%,
-        rgb(var(--ambient-indigo-rgb) / 0) 82%
-      ),
-      /* Restrained violet — lower-right corner depth */
-      radial-gradient(
-        ellipse 52% 50% at 92% 82%,
-        rgb(var(--ambient-violet-rgb) / 0.14) 0%,
-        rgb(var(--ambient-violet-rgb) / 0.075) 32%,
-        rgb(var(--ambient-violet-rgb) / 0.02) 58%,
-        rgb(var(--ambient-violet-rgb) / 0) 80%
-      ),
-      /* Cool-graphite central transition and soft diagonal sweep */
-      radial-gradient(
-        ellipse 66% 58% at 42% 46%,
-        rgb(var(--ambient-haze-rgb) / 0.1) 0%,
-        rgb(var(--ambient-haze-rgb) / 0.04) 44%,
-        rgb(var(--ambient-haze-rgb) / 0) 76%
-      ),
-      linear-gradient(
-        118deg,
-        rgb(var(--ambient-blue-rgb) / 0) 18%,
-        rgb(var(--ambient-blue-rgb) / 0.06) 42%,
-        rgb(var(--ambient-cyan-rgb) / 0.045) 58%,
-        rgb(var(--ambient-blue-rgb) / 0) 82%
-      );
+    background: radial-gradient(
+      ellipse 122% 108% at 50% 42%,
+      rgb(3 6 12 / 0) 54%,
+      rgb(3 6 12 / 0.2) 78%,
+      rgb(3 6 12 / 0.4) 100%
+    );
   }
 
-  /* Soft vignette keeps the edges graphite and blends light field boundaries. */
+  /* Whisper-thin diagonal sheen for a liquid surface feel. */
   .ambient-backdrop::after {
     content: "";
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(
-        ellipse 126% 112% at 48% 42%,
-        rgb(4 6 10 / 0) 50%,
-        rgb(4 6 10 / 0.18) 76%,
-        rgb(3 5 9 / 0.46) 100%
-      );
+    background: linear-gradient(
+      115deg,
+      rgb(148 197 255 / 0) 30%,
+      rgb(148 197 255 / 0.025) 48%,
+      rgb(148 197 255 / 0) 66%
+    );
   }
 
   .ambient-grid {
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.022) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.022) 1px, transparent 1px);
+      linear-gradient(to right, rgb(255 255 255 / 0.018) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.018) 1px, transparent 1px);
     background-size: 72px 72px;
     -webkit-mask-image: radial-gradient(
       ellipse 82% 68% at 36% 24%,
@@ -368,20 +334,121 @@
   }
 
   /* ------------------------------------------------------------------------
-     Glass materials. Every surface uses the same layered recipe (translucent
-     graphite base + directional sheen + hairline border + inset top light),
-     tuned per role so the interface has depth rather than uniform opacity.
+     Level 2 — dashboard cards. The signature surface: smoked navy glass,
+     diagonal glossy reflection, bright top rim, and a layered specular +
+     ambient shadow. `position: relative` anchors accent hairlines.
      ------------------------------------------------------------------------ */
   .glass-panel {
     position: relative;
     border: 1px solid var(--glass-primary-border);
     border-top-color: var(--glass-primary-border-top);
     border-radius: var(--radius-panel);
-    background-color: var(--glass-primary-bg);
+    background-color: transparent;
     background-image: var(--glass-primary-sheen);
     box-shadow: var(--glass-primary-shadow);
     -webkit-backdrop-filter: blur(22px) saturate(165%);
     backdrop-filter: blur(22px) saturate(165%);
+  }
+
+  /* ------------------------------------------------------------------------
+     Level 1 — sidebar and header structural glass.
+     ------------------------------------------------------------------------ */
+  .glass-sidebar {
+    border-right: 1px solid rgb(255 255 255 / 0.08);
+    background-color: var(--glass-secondary-bg);
+    background-image: var(--glass-secondary-sheen);
+    box-shadow: var(--glass-secondary-shadow);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+  }
+
+  .glass-header {
+    background-color: rgb(9 15 28 / 0.55);
+    background-image:
+      radial-gradient(
+        80% 140% at 82% 0%,
+        rgb(var(--ambient-cyan-rgb) / 0.06) 0%,
+        transparent 62%
+      ),
+      var(--glass-secondary-sheen);
+    box-shadow:
+      0 14px 38px -26px rgb(0 0 0 / 0.72),
+      inset 0 1px 0 rgb(255 255 255 / 0.06);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+  }
+
+  /* ------------------------------------------------------------------------
+     Level 3 — floating pills, metric badges, and status chips.
+     ------------------------------------------------------------------------ */
+  .glass-floating {
+    border: 1px solid var(--glass-tint-border, var(--glass-floating-border));
+    border-top-color: var(
+      --glass-tint-border,
+      var(--glass-floating-highlight)
+    );
+    background-color: transparent;
+    background-image:
+      linear-gradient(
+        var(--glass-tint, transparent),
+        var(--glass-tint, transparent)
+      ),
+      var(--glass-floating-sheen);
+    box-shadow: var(--glass-floating-shadow);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(180%);
+  }
+
+  /* Active sidebar destination: the same elevated glass with a soft cyan
+     inner tint and a restrained outer glow. */
+  .glass-nav-active {
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-top-color: rgb(255 255 255 / 0.3);
+    background-color: rgb(15 26 46 / 0.45);
+    background-image:
+      linear-gradient(
+        180deg,
+        rgb(56 189 248 / 0.12) 0%,
+        rgb(56 189 248 / 0.03) 100%
+      ),
+      var(--glass-floating-sheen);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      inset 0 0 18px rgb(56 189 248 / 0.1), 0 4px 14px rgb(0 0 0 / 0.25),
+      0 0 18px -8px rgb(56 189 248 / 0.55);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(180%);
+  }
+
+  /* Small tinted glass tile behind metric icons. Per-metric tint is applied
+     with a Tailwind background-color utility (the white gradient stays). */
+  .glass-icon-badge {
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background-image: linear-gradient(
+      145deg,
+      rgb(255 255 255 / 0.1) 0%,
+      rgb(255 255 255 / 0.03) 55%,
+      rgb(255 255 255 / 0.015) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      0 6px 16px -12px rgb(0 0 0 / 0.6);
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+    backdrop-filter: blur(10px) saturate(150%);
+  }
+
+  /* Dense overlays — GPU popover and chart/status tooltips. Slightly higher
+     opacity than pills so text never clashes with underlying charts. */
+  .glass-popover,
+  .glass-tooltip {
+    border: 1px solid var(--glass-popover-border);
+    border-top-color: var(--glass-popover-highlight);
+    border-radius: var(--radius-control);
+    background-color: var(--glass-popover-bg);
+    background-image: var(--glass-popover-sheen);
+    box-shadow: var(--glass-popover-shadow);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
   }
 
   .glass-control {
@@ -391,71 +458,6 @@
     box-shadow: var(--glass-control-shadow);
     -webkit-backdrop-filter: blur(12px) saturate(150%);
     backdrop-filter: blur(12px) saturate(150%);
-  }
-
-  /* Chips, badges, and small status surfaces that float above the dashboard.
-     Optional `--glass-tint` / `--glass-tint-border` custom properties let
-     semantic statuses tint the glass without replacing the material. */
-  .glass-floating {
-    border: 1px solid var(--glass-tint-border, var(--glass-floating-border));
-    border-top-color: var(
-      --glass-tint-border,
-      var(--glass-floating-highlight)
-    );
-    background-color: var(--glass-floating-bg);
-    background-image:
-      linear-gradient(
-        var(--glass-tint, transparent),
-        var(--glass-tint, transparent)
-      ),
-      var(--glass-floating-sheen);
-    box-shadow: var(--glass-floating-shadow);
-    -webkit-backdrop-filter: blur(18px) saturate(165%);
-    backdrop-filter: blur(18px) saturate(165%);
-  }
-
-  .glass-sidebar {
-    border-right: 1px solid rgb(190 215 255 / 0.1);
-    background-color: var(--glass-secondary-bg);
-    background-image: var(--glass-secondary-sheen);
-    box-shadow:
-      18px 0 48px -30px rgb(0 0 0 / 0.68),
-      inset -1px 0 0 rgb(190 220 255 / 0.04),
-      inset 0 1px 0 rgb(255 255 255 / 0.06);
-    -webkit-backdrop-filter: blur(28px) saturate(160%);
-    backdrop-filter: blur(28px) saturate(160%);
-  }
-
-  .glass-header {
-    background-color: rgb(9 14 24 / 0.58);
-    background-image:
-      radial-gradient(
-        80% 140% at 82% 0%,
-        rgb(70 120 255 / 0.055) 0%,
-        transparent 62%
-      ),
-      linear-gradient(
-        180deg,
-        rgb(190 220 255 / 0.055) 0%,
-        rgb(255 255 255 / 0.012) 48%,
-        rgb(255 255 255 / 0) 100%
-      );
-    box-shadow:
-      0 14px 38px -26px rgb(0 0 0 / 0.72),
-      inset 0 1px 0 rgb(255 255 255 / 0.055);
-    -webkit-backdrop-filter: blur(26px) saturate(160%);
-    backdrop-filter: blur(26px) saturate(160%);
-  }
-
-  .glass-tooltip {
-    border: 1px solid var(--glass-tooltip-border);
-    border-top-color: rgb(215 232 255 / 0.22);
-    border-radius: var(--radius-control);
-    background-color: var(--glass-tooltip-bg);
-    background-image: var(--glass-tooltip-sheen);
-    box-shadow: var(--glass-tooltip-shadow);
-    -webkit-backdrop-filter: blur(20px) saturate(155%);
-    backdrop-filter: blur(20px) saturate(155%);
   }
 
   /* ------------------------------------------------------------------------
@@ -488,20 +490,20 @@
   }
 
   /* ------------------------------------------------------------------------
-     Motion. Hover elevation is subtle and opt-in via prefers-reduced-motion.
-     The dashboard entrance uses `backwards` so no transform lingers after it
-     completes (keeps descendants free of unnecessary stacking contexts).
+     Motion. Hover elevation only touches color/shadow/transform, never blur,
+     so the 1s telemetry loop stays smooth. The dashboard entrance uses
+     `backwards` so no transform lingers after it completes.
      ------------------------------------------------------------------------ */
   .panel-interactive {
     transition:
-      transform 220ms var(--ease-out-soft),
-      border-color 220ms ease,
-      box-shadow 220ms ease;
+      transform 200ms var(--ease-out-soft),
+      border-color 200ms ease,
+      box-shadow 200ms ease;
   }
 
   .panel-interactive:hover {
-    border-color: rgb(190 215 255 / 0.2);
-    border-top-color: rgb(220 238 255 / 0.28);
+    border-color: rgb(255 255 255 / 0.16);
+    border-top-color: rgb(255 255 255 / 0.32);
     box-shadow: var(--glass-shadow-hover);
   }
 
@@ -538,7 +540,8 @@
     animation-delay: 135ms;
   }
 
-  /* Restrained glow on primary chart strokes (applied to the Recharts Area). */
+  /* Restrained luminous glow on primary chart strokes (applied to the
+     Recharts Area). Static CSS filter — no per-frame recalculation. */
   .chart-line-glow-cyan {
     color: var(--color-brand-cyan);
   }
@@ -547,10 +550,20 @@
     color: var(--color-brand-blue);
   }
 
+  .chart-line-glow-indigo {
+    color: var(--color-brand-indigo);
+  }
+
+  .chart-line-glow-violet {
+    color: var(--color-brand-violet);
+  }
+
   .chart-line-glow-cyan .recharts-area-curve,
-  .chart-line-glow-blue .recharts-area-curve {
+  .chart-line-glow-blue .recharts-area-curve,
+  .chart-line-glow-indigo .recharts-area-curve,
+  .chart-line-glow-violet .recharts-area-curve {
     filter: drop-shadow(
-      0 0 3px color-mix(in srgb, currentColor 36%, transparent)
+      0 0 4px color-mix(in srgb, currentColor 42%, transparent)
     );
   }
 
@@ -586,33 +599,35 @@
     background-color: var(--glass-secondary-fallback);
   }
 
+  .glass-popover,
   .glass-tooltip {
-    background-color: var(--glass-tooltip-fallback);
+    background-color: var(--glass-popover-fallback);
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
   .glass-panel {
-    background-color: rgb(16 23 36 / 0.97);
+    background-color: rgb(11 18 34 / 0.97);
   }
 
   .glass-control {
-    background-color: rgb(16 23 37 / 0.98);
+    background-color: rgb(16 24 40 / 0.98);
   }
 
   .glass-floating {
-    background-color: rgb(18 26 42 / 0.98);
+    background-color: rgb(18 27 45 / 0.98);
   }
 
   .glass-sidebar {
-    background-color: rgb(9 14 24 / 0.98);
+    background-color: rgb(9 15 28 / 0.98);
   }
 
   .glass-header {
-    background-color: rgb(9 14 24 / 0.98);
+    background-color: rgb(9 15 28 / 0.98);
   }
 
+  .glass-popover,
   .glass-tooltip {
-    background-color: rgb(9 14 24 / 0.99);
+    background-color: rgb(10 17 33 / 0.99);
   }
 }

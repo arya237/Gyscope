@@ -32,34 +32,34 @@ function snapshotPillState(connection: TelemetryConnection): SnapshotPillState {
   if (connection.mode === "mock") {
     return {
       tag: "Mock",
-      dotClass: "bg-brand-cyan shadow-[0_0_8px_rgba(57,213,242,0.55)]",
+      dotClass: "bg-brand-cyan shadow-[0_0_8px_rgba(34,211,238,0.55)]",
       tagClass: "text-ink-400",
     };
   }
   if (connection.mode === "connecting") {
     return {
       tag: "Connecting",
-      dotClass: "bg-brand-cyan shadow-[0_0_8px_rgba(57,213,242,0.55)]",
+      dotClass: "bg-brand-cyan shadow-[0_0_8px_rgba(34,211,238,0.55)]",
       tagClass: "text-brand-cyan",
     };
   }
   if (connection.mode === "disconnected" || connection.mode === "offline") {
     return {
       tag: "Stale",
-      dotClass: "bg-status-critical shadow-[0_0_8px_rgba(251,113,133,0.48)]",
+      dotClass: "bg-status-critical shadow-[0_0_8px_rgba(251,113,133,0.5)]",
       tagClass: "text-status-warning",
     };
   }
   if (connection.freshness === "stale") {
     return {
       tag: "Stale",
-      dotClass: "bg-status-warning shadow-[0_0_8px_rgba(251,191,36,0.48)]",
+      dotClass: "bg-status-warning shadow-[0_0_8px_rgba(251,191,36,0.5)]",
       tagClass: "text-status-warning",
     };
   }
   return {
     tag: "Live",
-    dotClass: "bg-brand-cyan shadow-[0_0_8px_rgba(57,213,242,0.55)]",
+    dotClass: "bg-brand-cyan shadow-[0_0_8px_rgba(34,211,238,0.55)]",
     tagClass: "text-ink-400",
   };
 }
@@ -97,7 +97,7 @@ export function OverviewPage({
       {/* Context strip: available host identity, last update, and feed state */}
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 text-[12px] text-ink-400">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-[9px] border border-white/[0.08] bg-white/[0.035] text-ink-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+          <span className="glass-icon-badge flex size-7 shrink-0 items-center justify-center rounded-[9px] bg-white/[0.03] text-ink-300">
             <Monitor className="size-3.5" strokeWidth={1.8} aria-hidden="true" />
           </span>
           <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">

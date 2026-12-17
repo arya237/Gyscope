@@ -87,7 +87,7 @@ function SidebarNavItem({
         "group relative flex h-10 w-full items-center rounded-[11px] border text-[13px] font-medium outline-none transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-brand-cyan/60",
         collapsed ? "justify-center" : "gap-2.5 px-2.5",
         isActive
-          ? "border-white/[0.11] bg-gradient-to-r from-brand-cyan/[0.14] via-brand-blue/[0.07] to-transparent text-ink-50 shadow-[inset_0_1px_0_rgba(220,240,255,0.12),0_10px_24px_-18px_rgba(57,213,242,0.55)]"
+          ? "glass-nav-active text-ink-50"
           : isPlanned
             ? "border-transparent text-ink-400 hover:border-white/[0.06] hover:bg-white/[0.035] hover:text-ink-300"
             : "border-transparent text-ink-400 hover:bg-white/[0.04] hover:text-ink-100",
@@ -96,19 +96,19 @@ function SidebarNavItem({
       {isActive ? (
         <span
           aria-hidden="true"
-          className="absolute left-0 top-1/2 h-5 w-[2px] -translate-y-1/2 rounded-full bg-gradient-to-b from-brand-cyan to-brand-blue shadow-[0_0_10px_rgba(57,213,242,0.7)]"
+          className="absolute left-0 top-1/2 h-5 w-[2px] -translate-y-1/2 rounded-full bg-gradient-to-b from-brand-cyan to-brand-blue shadow-[0_0_10px_rgba(34,211,238,0.7)]"
         />
       ) : null}
 
       <span
         aria-hidden="true"
         className={cn(
-          "flex size-7 shrink-0 items-center justify-center rounded-[8px] border transition-colors duration-200",
+          "glass-icon-badge flex size-7 shrink-0 items-center justify-center rounded-[8px] transition-colors duration-200",
           isActive
-            ? "border-brand-cyan/25 bg-brand-cyan/[0.12] text-brand-cyan shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_0_14px_-6px_rgba(57,213,242,0.7)]"
+            ? "bg-brand-cyan/[0.14] text-brand-cyan shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_0_14px_-6px_rgba(56,189,248,0.7)]"
             : isPlanned
-              ? "border-white/[0.045] bg-white/[0.02] text-ink-500 group-hover:border-white/[0.08] group-hover:bg-white/[0.04] group-hover:text-ink-400"
-              : "border-white/[0.055] bg-white/[0.028] text-ink-400 group-hover:border-white/[0.1] group-hover:bg-white/[0.05] group-hover:text-ink-200",
+              ? "bg-white/[0.02] text-ink-500 group-hover:bg-white/[0.04] group-hover:text-ink-400"
+              : "bg-white/[0.03] text-ink-400 group-hover:bg-white/[0.06] group-hover:text-ink-200",
         )}
       >
         <Icon className="size-[15px]" strokeWidth={1.8} aria-hidden="true" />
@@ -120,7 +120,7 @@ function SidebarNavItem({
             {item.label}
           </span>
           {isPlanned ? (
-            <span className="ml-auto text-[10px] font-medium uppercase tracking-[0.12em] text-ink-500 opacity-80">
+            <span className="ml-auto text-[10px] font-medium uppercase tracking-[0.12em] text-ink-500">
               Soon
             </span>
           ) : null}
@@ -170,7 +170,7 @@ export function SidebarContent({
     <div className="flex h-full flex-col">
       <div
         className={cn(
-          "flex h-[68px] shrink-0 items-center gap-3 border-b border-white/[0.055]",
+          "flex h-[68px] shrink-0 items-center gap-3 border-b border-white/[0.06]",
           collapsed ? "justify-center" : "px-5",
         )}
       >
@@ -229,7 +229,7 @@ export function SidebarContent({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute -right-0.5 -top-0.5 size-2 rounded-full border-2 border-graphite-900",
+                    "absolute -right-0.5 -top-0.5 size-2 rounded-full border-2 border-midnight-900",
                     dotClass,
                   )}
                 />

@@ -45,10 +45,21 @@ func (m Model) View() tea.View {
 
 	header := renderHeader(innerWidth)
 
+	footerText := "Refreshing every 1s  •  q Quit"
+	if m.webURL != "" {
+		footerText = fmt.Sprintf(
+			"Refreshing every 1s  •  o Open Web UI (%s)  •  q Quit",
+			m.webURL,
+		)
+	}
+	if m.statusMsg != "" {
+		footerText = m.statusMsg
+	}
+
 	footer := lipgloss.NewStyle().
 		Width(innerWidth).
 		Align(lipgloss.Center).
-		Render("Refreshing every 1s  •  q Quit")
+		Render(footerText)
 
 	blankLines := 3
 

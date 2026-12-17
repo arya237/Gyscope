@@ -37,7 +37,7 @@ interface MemoryChartDatum {
   totalGiB: number;
 }
 
-const BLUE: ChartSeriesColor = "blue";
+const INDIGO: ChartSeriesColor = "indigo";
 
 function formatGiB(value: number, decimals = 1): string {
   return `${value.toFixed(decimals)} GB`;
@@ -59,7 +59,7 @@ function MemoryTooltipContent({
           key: "used",
           label: "In use",
           value: formatGiB(datum.usedGiB),
-          color: chartColors[BLUE],
+          color: chartColors[INDIGO],
         },
         {
           key: "free",
@@ -115,7 +115,7 @@ export function MemoryUsageChart({
       className={className}
       headerRight={
         <Readout
-          color={BLUE}
+          color={INDIGO}
           label="In use"
           value={formatBytes(memory.used, 1)}
           hint={`of ${formatBytes(memory.total, 0)}`}
@@ -154,17 +154,17 @@ export function MemoryUsageChart({
               >
                 <stop
                   offset="0%"
-                  stopColor={chartColors.blue}
-                  stopOpacity={0.26}
+                  stopColor={chartColors.indigo}
+                  stopOpacity={0.2}
                 />
                 <stop
                   offset="55%"
-                  stopColor={chartColors.blue}
-                  stopOpacity={0.075}
+                  stopColor={chartColors.indigo}
+                  stopOpacity={0.055}
                 />
                 <stop
                   offset="100%"
-                  stopColor={chartColors.blue}
+                  stopColor={chartColors.indigo}
                   stopOpacity={0}
                 />
               </linearGradient>
@@ -208,15 +208,15 @@ export function MemoryUsageChart({
             <Area
               type="monotone"
               dataKey="usedGiB"
-              className="chart-line-glow-blue"
-              stroke={chartColors.blue}
+              className="chart-line-glow-indigo"
+              stroke={chartColors.indigo}
               strokeWidth={1.8}
               fill="url(#gyscope-memory-fill)"
               fillOpacity={1}
               dot={false}
               activeDot={{
                 r: 3.5,
-                fill: chartColors.blue,
+                fill: chartColors.indigo,
                 stroke: chartColors.dotStroke,
                 strokeWidth: 2,
               }}

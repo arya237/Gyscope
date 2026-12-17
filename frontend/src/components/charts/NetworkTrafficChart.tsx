@@ -174,12 +174,12 @@ export function NetworkTrafficChart({
                 <stop
                   offset="0%"
                   stopColor={chartColors.cyan}
-                  stopOpacity={0.2}
+                  stopOpacity={0.17}
                 />
                 <stop
                   offset="60%"
                   stopColor={chartColors.cyan}
-                  stopOpacity={0.05}
+                  stopOpacity={0.04}
                 />
                 <stop
                   offset="100%"
@@ -197,12 +197,12 @@ export function NetworkTrafficChart({
                 <stop
                   offset="0%"
                   stopColor={chartColors.violet}
-                  stopOpacity={0.17}
+                  stopOpacity={0.14}
                 />
                 <stop
                   offset="60%"
                   stopColor={chartColors.violet}
-                  stopOpacity={0.045}
+                  stopOpacity={0.04}
                 />
                 <stop
                   offset="100%"
@@ -250,6 +250,7 @@ export function NetworkTrafficChart({
             <Area
               type="monotone"
               dataKey="upload"
+              className="chart-line-glow-violet"
               stroke={chartColors.violet}
               strokeWidth={1.6}
               fill="url(#gyscope-network-upload-fill)"
