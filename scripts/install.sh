@@ -22,11 +22,9 @@ case "$ARCH" in
     x86_64)
         ARCH="amd64"
         ;;
-    aarch64|arm64)
-        ARCH="arm64"
-        ;;
     *)
         echo "Error: Unsupported architecture: $ARCH"
+        echo "Currently, Gyscope supports Linux x86_64 (amd64) only."
         exit 1
         ;;
 esac
