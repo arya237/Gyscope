@@ -10,14 +10,19 @@ import { cn } from "@/lib/utils";
 import type { HostInfo, TelemetryConnection } from "@/types/monitoring";
 
 import { GyscopeLogo } from "./GyscopeLogo";
-import { NAV_ITEMS, type NavItem } from "./navItems";
+import {
+  NAV_ITEMS,
+  type NavItem,
+  type PageId,
+} from "./navItems";
 
 interface SidebarContentProps {
   host: HostInfo | null;
   connection: TelemetryConnection;
+  currentPage: PageId;
   /** Collapsed 76px icon rail (md → lg) vs. expanded 244px panel. */
   collapsed?: boolean;
-  onNavigate?: () => void;
+  onNavigate: (page: PageId) => void;
 }
 
 function feedBadge(connection: TelemetryConnection) {
@@ -67,25 +72,29 @@ function connectionSummary(connection: TelemetryConnection): string {
 function SidebarNavItem({
   item,
   collapsed,
+  activePage,
   onNavigate,
 }: {
   item: NavItem;
   collapsed: boolean;
-  onNavigate?: () => void;
+  activePage: PageId;
+  onNavigate: (page: PageId) => void;
 }) {
   const Icon = item.icon;
-  const isActive = item.id === "overview";
-  const isPlanned = item.status === "planned";
+  const targetPage = item.status === "ready" ? item.page : undefined;
+  const isActive = targetPage !== undefined && targetPage === activePage;
+  const isPlanned = targetPage === undefined;
 
   const button = (
     <button
       type="button"
       aria-current={isActive ? "page" : undefined}
       aria-disabled={isPlanned ? true : undefined}
-      onClick={isActive ? onNavigate : undefined}
+      onClick={targetPage ? () => onNavigate(targetPage) : undefined}
       className={cn(
         "group relative flex h-10 w-full items-center rounded-[11px] border text-[13px] font-medium outline-none transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-brand-cyan/60",
         collapsed ? "justify-center" : "gap-2.5 px-2.5",
+        targetPage ? "cursor-pointer" : "cursor-default",
         isActive
           ? "glass-nav-active text-ink-50"
           : isPlanned
@@ -157,6 +166,7 @@ function SidebarNavItem({
 export function SidebarContent({
   host,
   connection,
+  currentPage,
   collapsed = false,
   onNavigate,
 }: SidebarContentProps) {
@@ -205,6 +215,7 @@ export function SidebarContent({
               <SidebarNavItem
                 item={item}
                 collapsed={collapsed}
+                activePage={currentPage}
                 onNavigate={onNavigate}
               />
             </li>
@@ -288,13 +299,20 @@ export function SidebarContent({
 interface SidebarProps {
   host: HostInfo | null;
   connection: TelemetryConnection;
+  currentPage: PageId;
+  onNavigate: (page: PageId) => void;
 }
 
 /**
  * Persistent desktop navigation: full 244px panel at lg+, compact 76px rail
  * at md–lg. Below md the header menu button opens MobileNav instead.
  */
-export function Sidebar({ host, connection }: SidebarProps) {
+export function Sidebar({
+  host,
+  connection,
+  currentPage,
+  onNavigate,
+}: SidebarProps) {
   return (
     <>
       <aside
@@ -302,7 +320,13 @@ export function Sidebar({ host, connection }: SidebarProps) {
         className="fixed inset-y-0 left-0 z-40 hidden w-[76px] md:block lg:hidden"
       >
         <div className="glass-sidebar h-full">
-          <SidebarContent host={host} connection={connection} collapsed />
+          <SidebarContent
+            host={host}
+            connection={connection}
+            currentPage={currentPage}
+            collapsed
+            onNavigate={onNavigate}
+          />
         </div>
       </aside>
       <aside
@@ -310,7 +334,12 @@ export function Sidebar({ host, connection }: SidebarProps) {
         className="fixed inset-y-0 left-0 z-40 hidden w-[244px] lg:block"
       >
         <div className="glass-sidebar h-full">
-          <SidebarContent host={host} connection={connection} />
+          <SidebarContent
+            host={host}
+            connection={connection}
+            currentPage={currentPage}
+            onNavigate={onNavigate}
+          />
         </div>
       </aside>
     </>

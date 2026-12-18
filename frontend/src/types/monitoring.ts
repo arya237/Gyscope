@@ -19,8 +19,14 @@ export interface LoadAverage {
 export interface CpuMetrics {
   usage: number;
   logicalCores: number;
+  /** Null when the backend cannot reliably detect physical cores. */
+  physicalCores: number | null;
+  model: string | null;
+  vendor: string | null;
+  architecture: string | null;
   loadAverage: LoadAverage;
   temperature: number;
+  temperatureAvailable: boolean;
 }
 
 export interface MemoryMetrics {
@@ -99,10 +105,28 @@ export interface NetworkHistoryPoint {
   uploadSpeed: number;
 }
 
+/**
+ * Detailed CPU sample used by the CPU Performance page. Kept for a rolling
+ * 15-minute window; one sample is appended per advancing backend snapshot.
+ * Temperature is null when the backend reports it unavailable, so charts
+ * never plot a fabricated zero.
+ */
+export interface CpuPerformanceHistoryPoint {
+  timestamp: number;
+  /** Percent, 0–100. */
+  usage: number;
+  /** Degrees Celsius, or null when temperature is unavailable. */
+  temperature: number | null;
+  loadAverage: LoadAverage;
+}
+
 export interface TelemetryHistory {
+  /** Rolling 60-second series for the Overview CPU chart. */
   cpu: CpuHistoryPoint[];
   memory: MemoryHistoryPoint[];
   network: NetworkHistoryPoint[];
+  /** Rolling 15-minute series for the CPU Performance page. */
+  cpuPerformance: CpuPerformanceHistoryPoint[];
 }
 
 /* -------------------------------------------------------------------------- */

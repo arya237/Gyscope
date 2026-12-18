@@ -267,8 +267,13 @@ export function createMockSimulation(now: number = Date.now()): MockSimulation {
       cpu: {
         usage: live.cpuUsage,
         logicalCores: MOCK_MACHINE.logicalCores,
+        physicalCores: MOCK_MACHINE.logicalCores / 2,
+        model: "Intel Core i7-12700K",
+        vendor: "Intel",
+        architecture: "x86_64",
         loadAverage: live.loadAverage,
         temperature: live.cpuTemperature,
+        temperatureAvailable: true,
       },
       memory: {
         total: MOCK_MACHINE.memoryTotal,
@@ -290,6 +295,12 @@ export function createMockSimulation(now: number = Date.now()): MockSimulation {
       cpu: cpuHistory,
       memory: memoryHistory,
       network: networkHistory,
+      cpuPerformance: cpuHistory.map((point) => ({
+        timestamp: point.timestamp,
+        usage: point.usage,
+        temperature: 40 + point.usage * 0.35,
+        loadAverage: deriveLoadAverage(point.usage),
+      })),
     },
   };
 

@@ -15,10 +15,15 @@ type SystemResponse struct {
 }
 
 type CPUResponse struct {
-	Usage        float64             `json:"usage"`
-	LogicalCores int                 `json:"logical_cores"`
-	LoadAverage  LoadAverageResponse `json:"load_average"`
-	Temperature  float64             `json:"temperature"`
+	Usage                float64             `json:"usage"`
+	LogicalCores         int                 `json:"logical_cores"`
+	PhysicalCores        *int                `json:"physical_cores"`
+	Model                *string             `json:"model"`
+	Vendor               *string             `json:"vendor"`
+	Architecture         *string             `json:"architecture"`
+	LoadAverage          LoadAverageResponse `json:"load_average"`
+	Temperature          float64             `json:"temperature"`
+	TemperatureAvailable bool                `json:"temperature_available"`
 }
 
 type LoadAverageResponse struct {

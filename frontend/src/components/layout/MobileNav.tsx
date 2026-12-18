@@ -5,6 +5,7 @@ import {
 } from "@/components/ui/sheet";
 import type { HostInfo, TelemetryConnection } from "@/types/monitoring";
 
+import type { PageId } from "./navItems";
 import { SidebarContent } from "./Sidebar";
 
 interface MobileNavProps {
@@ -12,6 +13,8 @@ interface MobileNavProps {
   onOpenChange: (open: boolean) => void;
   host: HostInfo | null;
   connection: TelemetryConnection;
+  currentPage: PageId;
+  onNavigate: (page: PageId) => void;
 }
 
 /** Off-canvas navigation drawer for narrow windows (below the md breakpoint). */
@@ -20,6 +23,8 @@ export function MobileNav({
   onOpenChange,
   host,
   connection,
+  currentPage,
+  onNavigate,
 }: MobileNavProps) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -32,7 +37,11 @@ export function MobileNav({
         <SidebarContent
           host={host}
           connection={connection}
-          onNavigate={() => onOpenChange(false)}
+          currentPage={currentPage}
+          onNavigate={(page) => {
+            onNavigate(page);
+            onOpenChange(false);
+          }}
         />
       </SheetContent>
     </Sheet>

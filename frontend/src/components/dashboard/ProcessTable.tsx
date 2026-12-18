@@ -94,12 +94,18 @@ export function ProcessTable({
       </CardHeader>
 
       <CardContent className="flex min-h-0 flex-1 flex-col px-0 pb-0.5 pt-4">
-        <div className="min-h-0 flex-1 overflow-auto">
+        <div className="process-scroll min-h-0 flex-1 overflow-auto">
           {hasProcesses ? (
-            <table className="w-full border-collapse text-left">
+            <table className="w-full table-fixed border-collapse text-left">
               <caption className="sr-only">
                 Processes ranked by resident memory usage
               </caption>
+              <colgroup>
+                <col />
+                <col className="w-[52px] sm:w-[68px]" />
+                <col className="w-[58px] sm:w-[68px]" />
+                <col className="w-[144px] sm:w-[176px]" />
+              </colgroup>
               <thead>
                 <tr>
                   <th
@@ -140,32 +146,36 @@ export function ProcessTable({
                       className="border-b border-line-faint transition-colors duration-150 last:border-b-0 hover:bg-white/[0.035]"
                     >
                       <td className="py-1.5 pl-4 pr-2 sm:pl-5 sm:pr-3">
-                        <div className="flex items-center gap-2 sm:gap-2.5">
+                        <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
                           <span
                             aria-hidden="true"
                             className="glass-icon-badge flex size-6 shrink-0 items-center justify-center rounded-[7px] bg-white/[0.04] text-[10px] font-semibold text-ink-200"
                           >
                             {processMonogram(process.name)}
                           </span>
-                          <span className="truncate text-[13px] font-medium text-ink-100">
+                          <span className="min-w-0 truncate text-[13px] font-medium text-ink-100">
                             {process.name}
                           </span>
                         </div>
                       </td>
-                      <td className="metric whitespace-nowrap px-2 py-1.5 text-right font-mono text-[11px] text-ink-400 sm:px-3">
+                      <td className="metric tabular-nums whitespace-nowrap px-2 py-1.5 text-right font-mono text-[11px] text-ink-400 sm:px-3">
                         {process.pid}
                       </td>
-                      <td className="metric whitespace-nowrap px-2 py-1.5 text-right text-[12.5px] text-ink-100 sm:px-3">
+                      <td className="metric tabular-nums whitespace-nowrap px-2 py-1.5 text-right text-[12.5px] text-ink-100 sm:px-3">
                         {process.cpuUsage.toFixed(1)}
                         <span className="text-ink-500">%</span>
                       </td>
-                      <td className="metric whitespace-nowrap py-1.5 pl-2 pr-4 text-right text-[12.5px] text-ink-100 sm:pl-3 sm:pr-5">
-                        {formatProcessMemory(process.memory)}
-                        {memoryPercent !== null ? (
-                          <span className="ml-2 hidden w-[40px] text-right text-[11px] text-ink-500 sm:inline-block">
-                            {formatPercent(memoryPercent)}
+                      <td className="metric tabular-nums whitespace-nowrap py-1.5 pl-2 pr-4 text-right text-[12.5px] text-ink-100 sm:pl-3 sm:pr-5">
+                        <div className="flex items-center justify-end gap-2">
+                          <span className="tabular-nums">
+                            {formatProcessMemory(process.memory)}
                           </span>
-                        ) : null}
+                          {memoryPercent !== null ? (
+                            <span className="shrink-0 whitespace-nowrap text-right text-[11px] tabular-nums text-ink-500">
+                              {formatPercent(memoryPercent)}
+                            </span>
+                          ) : null}
+                        </div>
                       </td>
                     </tr>
                   );

@@ -62,7 +62,7 @@ export function ResourceCards({ snapshot }: ResourceCardsProps) {
         usage={cpu.usage}
         meterLabel={`CPU usage ${formatPercent(cpu.usage)}`}
         meta={
-          cpu.temperature > 0 ? (
+          cpu.temperatureAvailable ? (
             <ResourceMetaChip icon={Thermometer}>
               {Math.round(cpu.temperature)}°C
             </ResourceMetaChip>
@@ -214,6 +214,7 @@ export function ResourceCards({ snapshot }: ResourceCardsProps) {
           </>
         }
         usage={disk.usage}
+        warningMeter={false}
         meterLabel={`Disk usage ${formatPercent(disk.usage)}`}
         meta={
           <ResourceMetaChip>{formatBytes(disk.free, 0)} free</ResourceMetaChip>

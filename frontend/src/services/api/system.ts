@@ -82,6 +82,39 @@ function expectBoolean(obj: JsonObject, key: string, path: string): boolean {
   return value;
 }
 
+function expectNullableString(
+  obj: JsonObject,
+  key: string,
+  path: string,
+): string | null {
+  const value = expectField(obj, key, path);
+  if (value === null) return null;
+  if (typeof value !== "string") {
+    invalid(`${path}.${key}`, "a string or null");
+  }
+  const trimmed = value.trim();
+  return trimmed === "" ? null : trimmed;
+}
+
+function expectNullableInteger(
+  obj: JsonObject,
+  key: string,
+  path: string,
+  min: number,
+): number | null {
+  const value = expectField(obj, key, path);
+  if (value === null) return null;
+  if (
+    typeof value !== "number" ||
+    !Number.isFinite(value) ||
+    !Number.isInteger(value) ||
+    value < min
+  ) {
+    invalid(`${path}.${key}`, `an integer >= ${min} or null`);
+  }
+  return value;
+}
+
 function parseLoadAverage(value: unknown, path: string): LoadAverageApi {
   const obj = expectObject(value, path);
   return {
@@ -96,11 +129,16 @@ function parseCpu(value: unknown, path: string): CpuApi {
   return {
     usage: expectNonNegativeNumber(obj, "usage", path),
     logical_cores: expectInteger(obj, "logical_cores", path, 0),
+    physical_cores: expectNullableInteger(obj, "physical_cores", path, 0),
+    model: expectNullableString(obj, "model", path),
+    vendor: expectNullableString(obj, "vendor", path),
+    architecture: expectNullableString(obj, "architecture", path),
     load_average: parseLoadAverage(
       expectField(obj, "load_average", path),
       `${path}.load_average`,
     ),
     temperature: expectNumber(obj, "temperature", path),
+    temperature_available: expectBoolean(obj, "temperature_available", path),
   };
 }
 
@@ -193,12 +231,17 @@ export function mapSystemResponse(api: SystemResponseApi): SystemSnapshot {
     cpu: {
       usage: api.cpu.usage,
       logicalCores: api.cpu.logical_cores,
+      physicalCores: api.cpu.physical_cores,
+      model: api.cpu.model,
+      vendor: api.cpu.vendor,
+      architecture: api.cpu.architecture,
       loadAverage: {
         oneMinute: api.cpu.load_average.one_minute,
         fiveMinutes: api.cpu.load_average.five_minutes,
         fifteenMinutes: api.cpu.load_average.fifteen_minutes,
       },
       temperature: api.cpu.temperature,
+      temperatureAvailable: api.cpu.temperature_available,
     },
     memory: {
       total: api.memory.total,

@@ -6,6 +6,8 @@ import type {
   TelemetryStatus,
 } from "@/types/monitoring";
 
+import type { PageId, PageMeta } from "./navItems";
+
 import { Header } from "./Header";
 import { MobileNav } from "./MobileNav";
 import { Sidebar } from "./Sidebar";
@@ -14,6 +16,9 @@ interface AppShellProps {
   host: HostInfo | null;
   status: TelemetryStatus;
   connection: TelemetryConnection;
+  page: PageMeta;
+  currentPage: PageId;
+  onNavigate: (page: PageId) => void;
   children: ReactNode;
 }
 
@@ -25,6 +30,9 @@ export function AppShell({
   host,
   status,
   connection,
+  page,
+  currentPage,
+  onNavigate,
   children,
 }: AppShellProps) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -42,16 +50,24 @@ export function AppShell({
         Skip to main content
       </a>
 
-      <Sidebar host={host} connection={connection} />
+      <Sidebar
+        host={host}
+        connection={connection}
+        currentPage={currentPage}
+        onNavigate={onNavigate}
+      />
       <MobileNav
         open={mobileNavOpen}
         onOpenChange={setMobileNavOpen}
         host={host}
         connection={connection}
+        currentPage={currentPage}
+        onNavigate={onNavigate}
       />
 
       <div className="relative md:pl-[76px] lg:pl-[244px]">
         <Header
+          page={page}
           status={status}
           connection={connection}
           onOpenNav={() => setMobileNavOpen(true)}

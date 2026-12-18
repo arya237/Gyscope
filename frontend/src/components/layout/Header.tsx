@@ -14,6 +14,8 @@ import type {
   TelemetryStatus,
 } from "@/types/monitoring";
 
+import type { PageMeta } from "./navItems";
+
 const statusToneStyles: Record<
   TelemetryStatus["tone"],
   { pill: string; dot: string }
@@ -37,6 +39,7 @@ const statusToneStyles: Record<
 };
 
 interface HeaderProps {
+  page: PageMeta;
   status: TelemetryStatus;
   connection: TelemetryConnection;
   onOpenNav: () => void;
@@ -111,10 +114,16 @@ function connectionPresentation(connection: TelemetryConnection) {
  * connection indicator. Neither pill claims overall host health because the
  * backend exposes connectivity/freshness only.
  */
-export function Header({ status, connection, onOpenNav }: HeaderProps) {
+export function Header({
+  page,
+  status,
+  connection,
+  onOpenNav,
+}: HeaderProps) {
   const tone = statusToneStyles[status.tone];
   const feed = connectionPresentation(connection);
   const intervalLabel = `${Math.max(1, Math.round(connection.intervalMs / 1000))}s`;
+  const PageIcon = page.icon;
 
   return (
     <header className="glass-header sticky top-0 z-30 border-b border-line-subtle">
@@ -129,17 +138,34 @@ export function Header({ status, connection, onOpenNav }: HeaderProps) {
           >
             <Menu className="size-[18px]" strokeWidth={1.8} aria-hidden="true" />
           </Button>
+          {PageIcon ? (
+            <span
+              aria-hidden="true"
+              className="glass-icon-badge hidden size-9 shrink-0 items-center justify-center rounded-[11px] bg-brand-cyan/[0.12] text-brand-cyan xs:flex"
+            >
+              <PageIcon className="size-[18px]" strokeWidth={1.8} />
+            </span>
+          ) : null}
           <div className="min-w-0">
-            <h1 className="truncate text-[18px] font-semibold tracking-[-0.02em] text-ink-50">
-              Overview
+            <h1 className="truncate text-[16px] font-semibold tracking-[-0.02em] text-ink-50 sm:text-[18px]">
+              {page.title}
             </h1>
             <p className="hidden truncate text-[12px] text-ink-400 sm:block">
-              Real-time system telemetry
+              {page.subtitle}
             </p>
           </div>
         </div>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          {page.id === "cpu" && connection.lastSuccessAt !== null ? (
+            <span className="glass-floating hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] text-ink-400 xl:inline-flex">
+              Updated
+              <span className="metric font-medium text-ink-100">
+                {formatClock(connection.lastSuccessAt)}
+              </span>
+            </span>
+          ) : null}
+
           <Tooltip>
             <TooltipTrigger asChild>
               <span
@@ -155,10 +181,7 @@ export function Header({ status, connection, onOpenNav }: HeaderProps) {
                   className={cn("size-1.5 rounded-full", tone.dot)}
                 />
                 <span className="hidden sm:inline">{status.label}</span>
-                <span className="hidden xs:inline sm:hidden">
-                  {status.shortLabel}
-                </span>
-                <span className="sr-only xs:hidden">{status.label}</span>
+                <span className="sm:hidden">{status.shortLabel}</span>
               </span>
             </TooltipTrigger>
             <TooltipContent>
@@ -180,7 +203,7 @@ export function Header({ status, connection, onOpenNav }: HeaderProps) {
               <span
                 role="status"
                 tabIndex={0}
-                className="glass-floating inline-flex cursor-default items-center gap-2 rounded-full px-2.5 py-1.5 text-[11.5px] font-medium text-ink-200 outline-none transition-colors duration-150 hover:border-line-strong hover:text-ink-50 focus-visible:ring-2 focus-visible:ring-brand-cyan/60 sm:px-3"
+                className="glass-floating hidden cursor-default items-center gap-2 rounded-full px-2.5 py-1.5 text-[11.5px] font-medium text-ink-200 outline-none transition-colors duration-150 hover:border-line-strong hover:text-ink-50 focus-visible:ring-2 focus-visible:ring-brand-cyan/60 sm:inline-flex sm:px-3"
               >
                 <span className="relative flex size-1.5" aria-hidden="true">
                   {feed.ping ? (

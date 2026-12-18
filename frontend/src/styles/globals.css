@@ -476,6 +476,131 @@
     width: 100%;
   }
 
+  /* ------------------------------------------------------------------------
+     CPU Performance page layout + instrument primitives. Desktop mirrors
+     the reference: three upper cards in one row, two history charts in one
+     row, and a full-width metadata panel. Intermediate widths reflow the
+     summary grid to 2 columns with Load Average spanning the row.
+     ------------------------------------------------------------------------ */
+  .cpu-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .cpu-history-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .cpu-summary-card {
+    min-height: 15rem;
+  }
+
+  .cpu-gauge-column {
+    width: clamp(150px, 58%, 215px);
+  }
+
+  .cpu-gauge-value {
+    font-size: clamp(1.55rem, 1.5vw + 0.55rem, 1.95rem);
+  }
+
+  .cpu-chart-canvas {
+    height: 236px;
+    width: 100%;
+  }
+
+  .cpu-sparkline-glow {
+    filter: drop-shadow(
+      0 0 4px color-mix(in srgb, currentColor 48%, transparent)
+    );
+  }
+
+  .cpu-chip-illustration {
+    filter: drop-shadow(0 0 18px rgb(56 189 248 / 0.24));
+  }
+
+  .cpu-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1rem;
+  }
+
+  .cpu-info-item {
+    min-width: 0;
+    padding-left: 0.875rem;
+    border-left: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .cpu-info-item:nth-child(2n + 1) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .cpu-info-value {
+    overflow-wrap: anywhere;
+  }
+
+  @keyframes cpu-tooltip-in {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .cpu-tooltip {
+    animation: cpu-tooltip-in 140ms var(--ease-out-soft);
+  }
+
+  @media (min-width: 768px) {
+    .cpu-top-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .cpu-load-card {
+      grid-column: 1 / -1;
+    }
+
+    .cpu-history-grid {
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .cpu-history-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cpu-chart-canvas {
+      height: 250px;
+    }
+
+    .cpu-info-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .cpu-info-item {
+      padding-left: 1.25rem;
+      border-left: 1px solid rgb(255 255 255 / 0.08);
+    }
+
+    .cpu-info-item:nth-child(2n + 1) {
+      padding-left: 1.25rem;
+      border-left: 1px solid rgb(255 255 255 / 0.08);
+    }
+
+    .cpu-info-item:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
   @media (min-width: 1280px) {
     .dashboard-panels {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -486,6 +611,18 @@
       height: auto;
       flex: 1 1 0%;
       min-height: 0;
+    }
+
+    .cpu-top-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cpu-load-card {
+      grid-column: auto;
+    }
+
+    .cpu-summary-card {
+      min-height: 16rem;
     }
   }
 
@@ -546,6 +683,10 @@
     color: var(--color-brand-cyan);
   }
 
+  .chart-line-glow-amber {
+    color: #fb923c;
+  }
+
   .chart-line-glow-blue {
     color: var(--color-brand-blue);
   }
@@ -561,7 +702,8 @@
   .chart-line-glow-cyan .recharts-area-curve,
   .chart-line-glow-blue .recharts-area-curve,
   .chart-line-glow-indigo .recharts-area-curve,
-  .chart-line-glow-violet .recharts-area-curve {
+  .chart-line-glow-violet .recharts-area-curve,
+  .chart-line-glow-amber .recharts-area-curve {
     filter: drop-shadow(
       0 0 4px color-mix(in srgb, currentColor 42%, transparent)
     );
@@ -571,6 +713,45 @@
   .metric {
     font-variant-numeric: tabular-nums lining-nums;
     letter-spacing: -0.02em;
+  }
+
+  /* Processes table: keep the scrollbar gutter stable so the sticky header
+     and body columns stay aligned, and render a thin borderless glass thumb. */
+  .process-scroll {
+    scrollbar-gutter: stable;
+    /* Reset the global thin native scrollbar so Chromium/Safari honor the
+       exact 6px ::-webkit-scrollbar rules below. */
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  /* Firefox fallback for the same translucent thin scrollbar. */
+  @supports (-moz-appearance: none) {
+    .process-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgb(255 255 255 / 0.16) transparent;
+    }
+  }
+
+  .process-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .process-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .process-scroll::-webkit-scrollbar-thumb {
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.16);
+    background-clip: border-box;
+  }
+
+  .process-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgb(255 255 255 / 0.26);
+    background-clip: border-box;
   }
 }
 

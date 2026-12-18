@@ -18,11 +18,18 @@ function appendSample(
   const timestamp = Number.isNaN(parsed) ? Date.now() : parsed;
   const { snapshot } = update;
 
+  const cpuPoint = { timestamp, usage: snapshot.cpu.usage };
+  const cpuPerformancePoint = {
+    timestamp,
+    usage: snapshot.cpu.usage,
+    temperature: snapshot.cpu.temperatureAvailable
+      ? snapshot.cpu.temperature
+      : null,
+    loadAverage: { ...snapshot.cpu.loadAverage },
+  };
+
   return {
-    cpu: [
-      ...history.cpu,
-      { timestamp, usage: snapshot.cpu.usage },
-    ].slice(-HISTORY_LIMIT),
+    cpu: [...history.cpu, cpuPoint].slice(-HISTORY_LIMIT),
     memory: [
       ...history.memory,
       {
@@ -39,6 +46,10 @@ function appendSample(
         uploadSpeed: snapshot.network.uploadSpeed,
       },
     ].slice(-HISTORY_LIMIT),
+    cpuPerformance: [
+      ...history.cpuPerformance,
+      cpuPerformancePoint,
+    ].slice(-900),
   };
 }
 

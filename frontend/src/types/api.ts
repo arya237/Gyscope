@@ -8,8 +8,9 @@
  *   - gpus/processes       -> always arrays (empty [] when absent)
  *   - collected_at         -> RFC3339 string with nanoseconds
  *
- * Availability is only explicit per GPU (memory_available /
- * temperature_available). CPU temperature is a plain number with no flag.
+ * CPU metadata fields are nullable because the Linux collector may not be
+ * able to detect them on every machine. Availability for CPU temperature and
+ * per-GPU values is explicit via *_available flags.
  */
 
 export interface LoadAverageApi {
@@ -21,8 +22,13 @@ export interface LoadAverageApi {
 export interface CpuApi {
   usage: number;
   logical_cores: number;
+  physical_cores: number | null;
+  model: string | null;
+  vendor: string | null;
+  architecture: string | null;
   load_average: LoadAverageApi;
   temperature: number;
+  temperature_available: boolean;
 }
 
 export interface MemoryApi {

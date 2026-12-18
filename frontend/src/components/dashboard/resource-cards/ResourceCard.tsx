@@ -48,6 +48,25 @@ const WARNING_THRESHOLD = 75;
 const warningBar =
   "from-[#38bdf8] via-[#f59e0b] to-[#fbbf24] text-[#fbbf24]";
 
+/**
+ * Threshold text tint for the primary percentage value in KPI cards only.
+ * Progress meters and chart readouts intentionally keep their own colors.
+ *
+ * - < 70%: crisp white
+ * - 70%–89.9%: amber warning with a soft matching glow
+ * - >= 90%: coral critical with a soft matching glow
+ */
+export function getUsageTextClass(percent: number): string {
+  if (!Number.isFinite(percent)) return "text-[#f8fafc]";
+  if (percent >= 90) {
+    return "text-[#fb7185] [text-shadow:0_0_12px_rgba(251,113,133,0.28)]";
+  }
+  if (percent >= 70) {
+    return "text-[#fbbf24] [text-shadow:0_0_12px_rgba(251,191,36,0.25)]";
+  }
+  return "text-[#f8fafc]";
+}
+
 interface ResourceCardProps {
   icon: LucideIcon;
   accent: ResourceAccent;
@@ -61,6 +80,8 @@ interface ResourceCardProps {
   detail?: ReactNode;
   /** 0–100, drives the bottom meter. */
   usage: number;
+  /** Allow the amber ≥75% warning meter; set false to keep the metric accent. */
+  warningMeter?: boolean;
   /** Accessible description of the meter, e.g. "CPU usage 34.8%". */
   meterLabel: string;
   meta?: ReactNode;
@@ -84,10 +105,12 @@ export function ResourceCard({
   usage,
   meterLabel,
   meta,
+  warningMeter = true,
   className,
 }: ResourceCardProps) {
   const palette = accentStyles[accent];
   const isWarning = usage >= WARNING_THRESHOLD;
+  const useWarningMeter = isWarning && warningMeter;
 
   return (
     <Card
@@ -137,7 +160,12 @@ export function ResourceCard({
 
         <div className="mt-5 flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-baseline gap-1">
-            <span className="metric text-[31px] font-semibold leading-none tracking-[-0.03em] text-ink-50">
+            <span
+              className={cn(
+                "metric text-[31px] font-semibold leading-none tracking-[-0.03em] transition-[color,text-shadow] duration-300 ease-out",
+                getUsageTextClass(usage),
+              )}
+            >
               {value}
             </span>
             <span className="metric text-[13px] font-medium leading-none text-ink-400">
@@ -163,7 +191,7 @@ export function ResourceCard({
             className="h-1"
             indicatorClassName={cn(
               "bg-gradient-to-r shadow-[0_0_12px_-1px_currentColor]",
-              isWarning ? warningBar : palette.bar,
+              useWarningMeter ? warningBar : palette.bar,
             )}
           />
         </div>
