@@ -1,6 +1,8 @@
 package main
 
 import (
+	"Gyscope/frontend"
+
 	applicationcpu "Gyscope/internal/application/cpu"
 	applicationdisk "Gyscope/internal/application/disk"
 	applicationgpu "Gyscope/internal/application/gpu"
@@ -9,9 +11,12 @@ import (
 	applicationnetwork "Gyscope/internal/application/network"
 	applicationprocess "Gyscope/internal/application/process"
 	"context"
+	"errors"
+	"net/http"
 	"time"
 
 	"Gyscope/internal/delivery/tui"
+	deliveryhttp "Gyscope/internal/delivery/http"
 	"fmt"
 
 	Linuxcpu "Gyscope/internal/infrastructure/cpu/linux"
@@ -59,11 +64,55 @@ func main() {
 
 	go collector.Run(ctx)
 
-	model := tui.NewModel(collector)
+	for collector.Snapshot().CollectedAt.IsZero() {
+		time.Sleep(10 * time.Millisecond)
+	}
 
+	frontendFS, err := frontend.DistFS()
+	if err != nil {
+		fmt.Printf("Warning: embedded frontend unavailable: %v\n", err)
+	}
+
+	server := deliveryhttp.NewServer("127.0.0.1:8000", collector, frontendFS)
+
+	serverErrors := make(chan error, 1)
+
+	webURL, listenErr := server.Listen()
+
+	if listenErr == nil{
+		go func() {
+			err := server.Serve()
+	
+			if err != nil && !errors.Is(err, http.ErrServerClosed) {
+				serverErrors <- err
+			}
+		}()
+	}
+
+	model := tui.NewModel(collector, webURL)
 	program := tea.NewProgram(model)
 
 	if _, err := program.Run(); err != nil {
 		panic(err)
 	}
+	
+	if listenErr == nil {
+		shutdownCtx, shutdownCancel := context.WithTimeout(
+			context.Background(),
+			5*time.Second,
+		)
+		defer shutdownCancel()
+
+		if err := server.Shutdown(shutdownCtx); err != nil {
+			fmt.Printf("HTTP Server shutdown error: %v\n", err)
+		}
+	}
+
+	select {
+	case err := <-serverErrors:
+		fmt.Printf("HTTP Server error: %v\n", err)
+
+	default:
+	}
+
 }

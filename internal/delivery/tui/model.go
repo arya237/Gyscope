@@ -15,6 +15,9 @@ import (
 type Model struct {
 	snapshotReader SnapshotReader
 
+	webURL         string
+	statusMsg      string
+
 	cpu       cpu.CPU
 	memory    memory.Memory
 	disk      disk.Disk
@@ -33,9 +36,11 @@ type Model struct {
 	height          int
 }
 
-func NewModel(snapshotReader SnapshotReader) Model {
+
+func NewModel(snapshotReader SnapshotReader, webURL string) Model {
 	return Model{
 		snapshotReader:  snapshotReader,
+		webURL:          webURL,
 		processViewport: viewport.New(),
 	}
 }

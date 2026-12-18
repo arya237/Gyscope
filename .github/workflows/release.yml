@@ -18,20 +18,48 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Frontend Dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Typecheck Frontend
+        working-directory: frontend
+        run: npm run typecheck
+
+      - name: Build Frontend
+        working-directory: frontend
+        run: npm run build
+
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
           go-version: "1.27"
 
+      - name: Run Go Tests
+        run: go test ./...
+
       - name: Build Linux amd64
         env:
           GOOS: linux
           GOARCH: amd64
-        run: |
-          go build -o gyscope-linux-amd64 ./cmd/Gyscope
+        run: go build -o gyscope-linux-amd64 ./cmd/Gyscope
+
+      - name: Build Linux arm64
+        env:
+          GOOS: linux
+          GOARCH: arm64
+        run: go build -o gyscope-linux-arm64 ./cmd/Gyscope
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
           files: |
             gyscope-linux-amd64
+            gyscope-linux-arm64
